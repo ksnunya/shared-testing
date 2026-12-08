@@ -26,3 +26,5 @@ All five responses required, no minimum score or entrance exam. Show explanatory
 4. Can you upload a screenshot containing a password or real patient record? No; remove sensitive information.
 5. Does payment initiation mean money has already arrived in your account? No; settlement can take additional time.
 Video file and final recorded footage pending. Do not unlock real enrollment using a demo survey.
+## Orientation question visibility
+Do not preview or expose orientation questions, answer options, or solutions to participants before verified completion of the introductory video. Before completion show only the locked orientation survey step. Serve the questions through an authorized backend after video completion, not in the publicly delivered page source. The public demo must not expose the quiz. Maintain the existing one-time orientation gate and allow retries after unlocking.
