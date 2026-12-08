@@ -13,3 +13,5 @@ Do not promise steady work, guaranteed earnings, immediate acceptance or payment
 
 ## Future launch promotion
 Temporary $5 qualifying referral bonus plus a match of the referred tester’s first eligible campaign earnings, subject to finalized funded terms. Do not advertise as active until enabled.
+
+Referral promotion update: the referring tester has only their initial 30 days following account activation to refer a new tester and have that tester join a campaign. Maximum two qualifying referrals per membership, not two every month. $5 per qualifying referral plus eligible first-campaign earnings match for that initial window. See docs/referral-promotion.md for qualification, cutoff and settlement rules. No live promotion until funded and enabled.
