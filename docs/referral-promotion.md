@@ -27,3 +27,6 @@ Sample payout assumes all three eligible earnings amounts are ultimately approve
 
 ## Direct referrals only
 Referral rewards are single-level only. A tester may earn a $5 bonus and eligible earnings match only for their own direct qualifying referrals, subject to the existing two-referral limit and 30-day windows. If a referred tester refers another person, only that direct referrer can qualify for rewards from the new referral. No upstream, indirect, multi-level or downstream referral rewards, commissions or earnings matches. Match eligible campaign compensation only; never match referral bonuses or matched earnings received by the referred tester. Example: Tester 1010 refers 1024, and 1024 refers 1036. Tester 1010 may receive rewards based on 1024's eligible campaign work only; 1010 receives nothing from 1036's work or 1024's referral rewards.
+
+## Launch sequencing override
+Internal referral bonuses remain disabled during startup clipping acquisition. Do not activate until both 100 registered applications and 20 active developers are reached and operator separately approves funding and activation. See startup-outreach-and-launch.md.
