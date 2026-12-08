@@ -25,3 +25,6 @@ The administrator's displayed Campaign Funded amount is the gross amount paid by
 
 ## Final operator balance display override
 Shared Testing balance on the administrator dashboard means the actual balance reported by the designated business bank account, not calculated platform revenue, Stripe balance, campaign funds, or reserve balances. Use an authorized read-only bank balance integration if available and consented; display source and last successful refresh, mark stale/unavailable data explicitly, and never estimate it from fees. No processing costs or prior transfers metrics in the UI. Retain necessary processor cost and transfer accounting internally. Static preview uses an explicitly fictional bank balance. Bank connection/provider selection and actual integration remain pending; no bank credentials collected by Shared Testing.
+
+## Stripe payment profile
+Owner-provided public payment profile: https://stripe.com/@sharedtesting . This is a public reference only, not an API credential, proof of bank connectivity, or authorization to accept live campaign payments. Confirm Stripe Connect configuration and Financial Connections balance-only access separately before activation.
