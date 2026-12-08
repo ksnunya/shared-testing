@@ -37,3 +37,5 @@ Implement the separate Other Opportunities tester menu and administrator-managed
 
 ## AI Agent Evaluation
 Support the campaign category and evaluation workflows in docs/ai-agent-evaluation.md. Category is distinct from distribution platform; reuse existing campaign policies. Add to acceptance testing.
+
+Implement mandatory one-time full introductory video completion plus short orientation survey submission before first campaign enrollment, including invitations. Enforce server-side and test attempts to bypass either requirement. Keep browsing and bookmarks available. Do not mark the intro video or survey content final until supplied. See tester-dashboard-requirements.md. Add diverse pre-deployment AI agent evaluation outreach positioning from docs/ai-agent-evaluation.md.
