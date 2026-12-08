@@ -3,7 +3,7 @@
 Approved product baseline, December 7, 2026. Preserve approved requirements unless explicitly changed. This document specifies behavior; it does not certify implementation. Public demo uses fictional data only, no live registration, messages or payments.
 
 ## Dashboard and discovery
-Show available campaigns, active assignments, completed campaigns, tester rating, earnings, bookmarks, crash reporting, notifications and profile/settings. Search by developer, app or campaign; filter by platform, compensation, category, testing type and estimated duration; sort by newest, compensation, closing date or developer. Bookmark without reserving a slot. Maximum three active campaigns per tester, enforced atomically. Release slot on final submission or withdrawal/removal; payment review does not occupy a slot.
+Show available campaigns, active assignments, completed campaigns, tester rating, earnings, bookmarks, crash reporting, notifications and profile/settings. Search by developer, app or campaign; filter by platform, compensation, category, testing type and estimated duration; sort by newest, compensation, closing date or developer. Bookmark without reserving a slot. Maximum three campaign joins per tester per week, enforced atomically. Final submission, withdrawal, and removal release campaign capacity and retain the weekly join event. Payment review does not occupy a campaign slot.
 
 ## Earnings
 Show Total Paid Across Campaigns (confirmed payments only) and Pending Payment (developer or administrator approved but unpaid). No available/withdrawable balance. Payment history includes campaign, developer, amount, approval date, paid date and transaction reference. Under review, pending payment, paid, disputed and rejected are distinct states.

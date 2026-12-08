@@ -7,7 +7,7 @@ Implement in one integrated development branch, with automated tests and migrati
 Acceptance test order:
 1. Account registration/login in isolated test mode; role permissions, verified email simulation, unique sequential numerical tester IDs from 1010; private data boundaries.
 2. Developer app creation, icon limits, campaign builder, survey builder and publish/funding state.
-3. Tester campaign discovery, filters, bookmarks, maximum three active enrollments, atomic slot allocation, 48 elapsed hour grace period, withdrawal and removal reasons.
+3. Tester campaign discovery, filters, bookmarks, maximum three campaign joins per tester per week, atomic slot allocation, 48 elapsed hour grace period, withdrawal and removal reasons.
 4. Testing workspace, back navigation, split sizing, save/resume, survey evidence, submission locks, crash reporting and qualifying crash compensation.
 5. Developer submission review, checklist ratings, normalized weighting, required reasons/evidence for low ratings, final survey developer rating and aggregate recalculation.
 6. Payment timeline, 72 hour review plus 72 hour initiation, approval, overdue escalation, distinct settlement confirmation, test-mode ledger and Stripe sandbox boundaries; no actual transfer.
