@@ -70,7 +70,7 @@ Add a dedicated Docs section to tester navigation, containing platform guides, c
 
 
 ## Reward total visibility
-A tester's personal reward point totals (available balance and lifetime total) are displayed only on their own tester dashboard. Remove personal totals from public profiles, other user-facing screens and developer views. Keep the dedicated leaderboard accessible only from the menu; period-specific ranking scores are leaderboard statistics, not personal reward balance widgets. Retain the internal ledger and authorized administrative access for auditing. This supersedes any earlier public-profile lifetime-points display proposal.
+A tester's personal reward point totals (available balance and lifetime total) are displayed only on their own tester dashboard. Remove personal totals from public profiles, other user-facing screens and developer views. Retain the internal ledger and authorized administrative access for auditing. This supersedes any earlier public-profile lifetime-points display proposal.
 
 
 ## Referral example: membership dates and sample payout
@@ -125,3 +125,6 @@ Each crash workflow step opens its relevant modal: report intake, report review/
 
 ## Interactive earnings
 Make paid and pending totals on Overview clickable and open corresponding earnings filters. Earnings provides all, paid, pending payment and under review views; individual records open a compact campaign/payment timeline with IDs, amount, status, completion, review deadline, initiation deadline and confirmed receipt. Compute totals from matching records, exclude under-review work from paid and pending, and preserve filters and selected payment on refresh. Payment concern opens Support with campaign/payment reference. Demo records are fictional; real payment states require verified ledger and settlement integration.
+
+## Tester Docs and orientation acknowledgment
+Tester Docs shows the video acknowledgment with required initials, verified account email and explicit agreement, plus privacy/terms links. Move explanatory campaign, reward, referral examples and AI evaluation walkthroughs into the orientation video and transcript; do not display them as long Docs pages. Follow docs/tester-orientation-material.md. Require verified full playback, acknowledgment and orientation survey before first enrollment. Store a versioned, access-controlled acknowledgment record and provide a copy. No actual signature collection or enrollment in public demo. Future inactive referral promotion is illustrative only.
