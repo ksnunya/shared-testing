@@ -166,3 +166,6 @@ All campaign categories and distribution platforms require a minimum individual 
 
 ## Tester privacy and noncompetitive progress
 Do not implement or expose a tester leaderboard, period rankings, competitive points standings or associated navigation, API or public rank. Retain private personal points, individual ratings, verified profile statistics and ordinary campaign access for new and experienced testers. Separate developer achievement icons are unaffected.
+
+## Tester Docs and orientation acknowledgment
+Tester Docs shows the video acknowledgment with required initials, verified account email and explicit agreement, plus privacy/terms links. Move explanatory campaign, reward, referral examples and AI evaluation walkthroughs into the orientation video and transcript; do not display them as long Docs pages. Follow docs/tester-orientation-material.md. Require verified full playback, acknowledgment and orientation survey before first enrollment. Store a versioned, access-controlled acknowledgment record and provide a copy. No actual signature collection or enrollment in public demo. Future inactive referral promotion is illustrative only.
