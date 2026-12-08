@@ -1,0 +1,25 @@
+services:
+  - type: web
+    name: shared-testing-integrated-staging
+    runtime: node
+    plan: free
+    autoDeployTrigger: 'off'
+    buildCommand: npm install --no-audit --no-fund && npm test
+    startCommand: npm run migrate && npm run seed && npm start
+    healthCheckPath: /health
+    envVars:
+      - key: DATABASE_URL
+        fromDatabase:
+          name: shared-testing-staging-db
+          property: connectionString
+      - key: DEMO_TESTER_PASSWORD
+        sync: false
+      - key: DEMO_DEVELOPER_PASSWORD
+        sync: false
+      - key: DEMO_ADMIN_PASSWORD
+        sync: false
+
+databases:
+  - name: shared-testing-staging-db
+    plan: free
+    ipAllowList: []

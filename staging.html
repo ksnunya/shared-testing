@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Shared Testing staging sign-in</title>
+  <style>
+    body { max-width: 60rem; margin: 2rem auto; padding: 0 1rem; font: 1rem/1.5 system-ui; color: #142139; }
+    label { display: block; margin-top: .75rem; }
+    input, select, button, textarea { font: inherit; padding: .4rem; max-width: 100%; }
+    button { cursor: pointer; margin-top: .75rem; }
+    section { padding: 1rem 0; border-bottom: 1px solid #b6c1cc; }
+    textarea { display:block; width: 36rem; box-sizing: border-box; }
+    pre { white-space: pre-wrap; overflow-wrap: anywhere; }
+  </style>
+  <script src="/staging.js" defer></script>
+</head>
+<body>
+  <header><a href="/">Shared Testing</a><h1>Staging workspace</h1><p>Synthetic accounts and data only.</p></header>
+  <main>
+    <p id="status" role="status"></p>
+    <form id="signin">
+      <label for="email">Test account email</label>
+      <input id="email" name="email" type="email" autocomplete="username" required>
+      <label for="password">Password</label>
+      <input id="password" name="password" type="password" autocomplete="current-password" required>
+      <button>Sign in</button>
+    </form>
+    <div id="workspace" hidden>
+      <p id="identity"></p>
+      <button id="signout" type="button">Sign out</button>
+      <div id="actions"></div>
+    </div>
+  </main>
+</body>
+</html>

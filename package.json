@@ -1,0 +1,13 @@
+{
+  "name": "shared-testing",
+  "private": true,
+  "type": "module",
+  "engines": { "node": "24.x" },
+  "scripts": {
+    "start": "node server.mjs",
+    "migrate": "node db/migrate.mjs",
+    "seed": "node db/seed.mjs",
+    "test": "node --test"
+  },
+  "dependencies": { "pg": "^8.16.3" }
+}
