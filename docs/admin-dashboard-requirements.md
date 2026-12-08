@@ -12,3 +12,7 @@ Implement the separate Other Opportunities tester menu and administrator-managed
 
 ## Launch acquisition milestones
 Track registered applications toward 100 and active developers toward 20. Both must be met before the internal referral promotion can be considered for activation. Use startup-outreach-and-launch.md for proposed metric definitions and quality gates. Clipping acquisition budget is separate from campaign funds.
+
+
+## Active beta and feedback
+Apply docs/beta-testing-and-feedback.md: owner-first active beta, defect iteration, screenshot/recording assets, dedicated tester Compensation and optional App feedback pages, private admin feedback review and fair aggregate publication only after approval. Keep separate referral savings reserve and existing milestone gate. Test optional fields, persistence, permissions and aggregate integrity. Production remains separate.
