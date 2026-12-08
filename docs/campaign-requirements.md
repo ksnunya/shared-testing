@@ -35,3 +35,6 @@ Assign each campaign a unique immutable public reference at creation, separate f
 
 ## Open standard campaign eligibility
 Standard campaigns must not require a minimum rating, prior testing experience, professional credentials, technical expertise, or completed campaign count. Ordinary users provide valuable real-world feedback. New and unrated testers have equal access to standard campaigns, subject to orientation, applicable device/access requirements, capacity and existing participation rules. Do not expose a developer control that imposes rating or experience minimums on standard campaigns. Existing separate optional future specialist opportunities do not restrict standard access. Ratings measure quality of completed testing, not ordinary enrollment eligibility. Do not require public app store ratings or reviews.
+
+## Universal campaign minimum
+All campaign categories and distribution platforms require a minimum individual testing period of 14 days and at least three surveys. Display this on Find Campaigns and campaign details before joining; enforce at creation and funding on the server. Existing documented blocking crash completion exception remains applicable. Google Play specific additional requirements remain separate.
