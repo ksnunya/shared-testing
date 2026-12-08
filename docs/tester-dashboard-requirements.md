@@ -137,3 +137,6 @@ In Settings allow a verified user to request replacement of their account email.
 
 ## My campaigns navigation
 Use a single My campaigns menu entry containing separate Active campaigns and Completed campaigns sections. Remove standalone Completed campaigns navigation. Keep completed records clickable and independently scrollable, preserving payment detail access. Redirect obsolete completed-campaign links to My campaigns. Keep Earnings as a separate financial history page.
+
+## Combined earnings and compensation
+Use one Earnings navigation entry containing interactive earnings totals, payment history and an expandable Compensation policy section. Remove standalone Compensation navigation and redirect old links to Earnings. Keep individual payment details and review/settlement timeline available. Preserve existing compensation policy disclosures, including before campaign enrollment.
