@@ -19,7 +19,7 @@ Provide review queue with submitted answers, evidence (screenshot), device and o
 A sufficiently documented blocking crash is a completed testing outcome eligible for full contracted compensation; release active slot and enter payment review. No penalty for application failure, no requirement to finish inaccessible survey. Review crash evidence even during grace period; use N/A for inaccessible criteria. Developer or administrator approval moves compensation to pending payment. Preserve evidence and allow administrative dispute review.
 
 ## Payments
-Separate submissions/compensation awaiting review, approved unpaid compensation and confirmed paid compensation. Show own campaign obligations, tester, amount, approval date, paid date, transaction reference and dispute status as applicable. Never mark funds paid without confirmation. Funding mechanism, platform fees and payment processing schedule remain undecided; no live payment functionality in demo.
+Separate submissions/compensation awaiting review, approved unpaid compensation and confirmed paid compensation. Show own campaign obligations, tester, amount, approval date, paid date, transaction reference and dispute status as applicable. Never mark funds paid without confirmation. Campaign funding, platform fee and payment initiation deadlines are established in payment-policy.md; actual payout rail and production processor configuration require verification. No live payment functionality in demo.
 
 ## Navigation and security
 Visible Back button in each workspace returns to originating screen without submitting; preserve drafts, warn on save failure and allow retry or explicit discard. Separate tester, developer and administrator menus. Enforce roles and ownership on backend/API and data queries; deny unauthorized direct URLs. Developer can access only their own private applications, campaigns and assigned submissions, not other developers' private records or tester compensation history. Public profiles and campaigns remain accessible as appropriate.
@@ -27,3 +27,6 @@ Referral program deferred. Use fictional data in design review; no live registra
 
 ## Scope of acceptance
 This document commits the developer dashboard layout and established workflows. Detailed campaign scheduling, survey frequency, survey builder behavior, funding/revenue, account verification and administration policies may still require specification; do not treat these unresolved decisions as reasons to reopen the dashboard design.
+
+## Related policy documents
+Apply payment-policy.md, admin-dashboard-requirements.md, developer-rating-policy.md (developer rating on last survey), participation-policy.md, privacy-policy.md and terms-of-service.md. These supplement this document and supersede any older statement that the campaign funding method, platform fee or review/payment initiation deadlines are undecided. Public legal drafts require review before launch.
