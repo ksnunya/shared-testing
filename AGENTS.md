@@ -157,3 +157,6 @@ Assign each campaign a unique immutable public reference at creation, separate f
 
 ## Open standard campaign eligibility
 Standard campaigns must not require a minimum rating, prior testing experience, professional credentials, technical expertise, or completed campaign count. Ordinary users provide valuable real-world feedback. New and unrated testers have equal access to standard campaigns, subject to orientation, applicable device/access requirements, capacity and existing participation rules. Do not expose a developer control that imposes rating or experience minimums on standard campaigns. Existing separate optional future specialist opportunities do not restrict standard access. Ratings measure quality of completed testing, not ordinary enrollment eligibility. Do not require public app store ratings or reviews.
+
+## Rating icons
+Follow docs/rating-icons.md. Preserve internal rating scale; hide the /5 denominator for displayed aggregates. Recalculate tester icons in either direction. Separate developer identity and earned achievements; no ordinary campaign access restrictions.
