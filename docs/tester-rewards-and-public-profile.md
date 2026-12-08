@@ -21,3 +21,6 @@ Future growth initiative: if the platform gains traction, Shared Testing may off
 
 ## Leaderboard identity
 All Weekly, Monthly and All Time leaderboards identify opted-in testers by their four-digit numerical tester ID (starting at 1010), never by email or personal name. Public leaderboard endpoints must not expose email addresses. This overrides earlier generic consented-profile display language for leaderboard rows only.
+
+## Leaderboard placement
+Leaderboard is accessible only through a dedicated tester navigation menu item. Do not display leaderboard rankings, position, previews, widgets or shortcuts on the tester overview/dashboard or other screens. Weekly, Monthly and All Time tabs and numerical tester IDs remain unchanged within the dedicated leaderboard page. Reward point totals may remain on the dashboard. This supersedes previous dashboard leaderboard placement instructions.
