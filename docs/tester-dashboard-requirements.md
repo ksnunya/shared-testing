@@ -95,3 +95,7 @@ Referral rewards are single-level only. A tester may earn a $5 bonus and eligibl
 
 ## External opportunities
 Implement the separate Other Opportunities tester menu and administrator-managed listings described in docs/external-opportunities.md. No active external referral URLs until supplied and verified.
+
+
+## AI Agent Evaluation
+Support the campaign category and evaluation workflows in docs/ai-agent-evaluation.md. Category is distinct from distribution platform; reuse existing campaign policies. Add to acceptance testing.
