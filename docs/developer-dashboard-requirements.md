@@ -30,3 +30,6 @@ This document commits the developer dashboard layout and established workflows. 
 
 ## Related policy documents
 Apply payment-policy.md, admin-dashboard-requirements.md, developer-rating-policy.md (developer rating on last survey), participation-policy.md, privacy-policy.md and terms-of-service.md. These supplement this document and supersede any older statement that the campaign funding method, platform fee or review/payment initiation deadlines are undecided. Public legal drafts require review before launch.
+
+## Participant communications
+Provide a Message Tester button in participant management, submission review and relevant payment/crash review views. Restrict conversations to the developer's own campaign and enrolled tester. Support replies, timestamps, unread indicators, notifications and retained conversation history. Show 72-hour review and subsequent 72-hour payment initiation deadlines and overdue indicators. Authorized administrators may review case-related communication. Do not expose private contact details or permit cross-campaign unauthorized access. Demo uses fictional messages only.
