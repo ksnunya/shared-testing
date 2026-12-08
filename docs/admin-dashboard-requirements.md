@@ -39,3 +39,5 @@ Campaign funded principal is tester compensation only, excluding the 10.86% site
 
 ## Final funding display clarification (overrides earlier funded-label wording)
 The administrator's displayed Campaign Funded amount is the gross amount paid by the developer, including the 10.86% site fee. Internally retain separate compensation principal and fee ledger entries. Actual campaign balance = gross funding less site fees and settled tester payouts, adjusted for principal refunds/reversals. Uncommitted funds additionally exclude outstanding approved and review reservations. Platform revenue remains separate. Example: gross $110.86, fee $10.86, paid $25, remaining $75. Category totals and drill-downs must use the same definitions.
+
+Do not display a prior transfers metric on the administrator dashboard or financial summary. Transfers still affect the actual operator balance and remain in the internal accounting ledger.
