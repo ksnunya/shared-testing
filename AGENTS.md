@@ -41,3 +41,7 @@ Support the campaign category and evaluation workflows in docs/ai-agent-evaluati
 Implement mandatory one-time full introductory video completion plus short orientation survey submission before first campaign enrollment, including invitations. Enforce server-side and test attempts to bypass either requirement. Keep browsing and bookmarks available. Do not mark the intro video or survey content final until supplied. See tester-dashboard-requirements.md. Add diverse pre-deployment AI agent evaluation outreach positioning from docs/ai-agent-evaluation.md.
 
 Implement startup milestone tracking and server-side referral activation gating per docs/startup-outreach-and-launch.md: 100 registered applications AND 20 active developers, plus operator approval. Keep the referral promotion disabled initially. Add boundary tests for both thresholds and prevent activation based on demo data. Clipping acquisition is external and not a new live payment integration. Enforce launch quality gates and regression testing before production.
+
+
+## Active beta and feedback
+Apply docs/beta-testing-and-feedback.md: owner-first active beta, defect iteration, screenshot/recording assets, dedicated tester Compensation and optional App feedback pages, private admin feedback review and fair aggregate publication only after approval. Keep separate referral savings reserve and existing milestone gate. Test optional fields, persistence, permissions and aggregate integrity. Production remains separate.
