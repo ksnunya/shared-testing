@@ -143,3 +143,6 @@ Use one Earnings navigation entry containing interactive earnings totals, paymen
 
 ## Campaign ratings navigation
 My campaigns includes active campaigns, completed campaigns, overall tester rating and ratings by campaign with expandable individual survey scores and rating review requests. Remove separate My ratings menu entry; redirect old links to My campaigns. Preserve all rating calculations and dispute controls.
+
+## Inline campaign ratings
+Supersedes separate rating sections in My campaigns: show the campaign's own rating icon and score (or pending status) directly on its completed campaign row, alongside campaign ID and compensation status. Expand that same row for survey scores, rating review and payment detail access. Do not duplicate campaigns in a separate ratings list. Overall reputation remains on the dashboard and profile. Unreviewed scores are excluded from overall reputation.
