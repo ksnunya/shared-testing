@@ -1,13 +1,16 @@
 import assert from 'node:assert/strict';
 import { randomUUID } from 'node:crypto';
 import { openDatabase } from './database.mjs';
+import { migrationFiles, verifyMigrationHistory } from './migration-files.mjs';
 
 const pool = openDatabase();
 const client = await pool.connect();
 try {
   await client.query('BEGIN');
-  const version = await client.query('SELECT count(*)::int AS count FROM schema_migration');
-  assert.ok(version.rows[0].count >= 4, 'All staging migrations must be installed');
+  const version = await client.query('SELECT name, checksum FROM schema_migration');
+  const migrations = await migrationFiles();
+  verifyMigrationHistory(migrations, version.rows);
+  console.log(`Verified ${migrations.length} applied migration checksums.`);
 
   const developerId = randomUUID();
   const testerId = randomUUID();
@@ -36,7 +39,10 @@ try {
   const completion = await client.query(`SELECT c.state, r.points FROM compensation c JOIN reward_entry r
     ON r.enrollment_id = c.enrollment_id WHERE c.enrollment_id = $1`, [enrollment.rows[0].id]);
   assert.deepEqual(completion.rows, [{ state: 'under review', points: 10 }]);
-  console.log('PostgreSQL integration check passed; synthetic fixtures rolled back.');
+  await client.query('ROLLBACK');
+  const persisted = await client.query('SELECT id FROM account WHERE id IN ($1, $2)', [testerId, developerId]);
+  assert.equal(persisted.rowCount, 0);
+  console.log('PostgreSQL integration check passed; rollback verified.');
 } finally {
   try { await client.query('ROLLBACK'); } finally {
     client.release();

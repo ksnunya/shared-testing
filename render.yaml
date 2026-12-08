@@ -13,11 +13,11 @@ services:
           name: shared-testing-staging-db
           property: connectionString
       - key: DEMO_TESTER_PASSWORD
-        sync: false
+        generateValue: true
       - key: DEMO_DEVELOPER_PASSWORD
-        sync: false
+        generateValue: true
       - key: DEMO_ADMIN_PASSWORD
-        sync: false
+        generateValue: true
 
 databases:
   - name: shared-testing-staging-db
