@@ -16,3 +16,7 @@ Campaign creation layout and reviewed survey builder controls are accepted. Camp
 
 ## Related policy documents
 Apply payment-policy.md, admin-dashboard-requirements.md, developer-rating-policy.md (developer rating on last survey), participation-policy.md, privacy-policy.md and terms-of-service.md. These supplement this document and supersede any older statement that the campaign funding method, platform fee or review/payment initiation deadlines are undecided. Public legal drafts require review before launch.
+
+
+## AI Agent Evaluation
+Support the campaign category and evaluation workflows in docs/ai-agent-evaluation.md. Category is distinct from distribution platform; reuse existing campaign policies. Add to acceptance testing.
