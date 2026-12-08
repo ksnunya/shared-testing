@@ -32,3 +32,6 @@ Personal icon, bio, skills, available devices and OS, experience, professional r
 
 ## Verification before public production
 Test concurrent join limit, grace boundaries and submission lock, early crash report, removal reason validation, bookmarks, split width and fallback, draft persistence, upload size/type checks, public/private data isolation, payment status totals, single-category support validation. Do not represent demo controls as live functions. No production release until functionality is verified. Record later approved changes in Git.
+
+## Workspace navigation
+Every workspace must have a visible Back button to return to its originating screen without submitting, withdrawing, or changing enrollment or rating. Save draft progress before leaving; if saving fails, warn and allow retry or explicit discard. Resume saved work on return. Apply to tester, developer and administrator workspaces; keep Back distinct from Submit and Quit campaign.
