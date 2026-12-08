@@ -30,3 +30,6 @@ A tester's personal reward point totals (available balance and lifetime total) a
 
 ## Superseding decision: no tester leaderboard
 Do not implement or expose a tester leaderboard, period rankings, competitive points standings or associated navigation, API or public rank. This supersedes all previous leaderboard requirements. Retain private personal points, individual ratings, verified profile statistics and ordinary campaign access for new and experienced testers. Separate developer achievement icons are unaffected.
+
+## Tester profile icon
+Optional tester-selected PNG, JPEG or WebP icon, maximum 1.5 MB, recommended square 512 × 512. Center above public tester identity, with preview, replace, remove and default tester ID fallback. Separate from earned rating icon. Public exposure only with profile consent; server validates decoded image, strips metadata, and enforces owner-only edits. Demo stores the image in the current browser only, not a public upload.
