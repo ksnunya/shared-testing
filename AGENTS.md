@@ -21,3 +21,5 @@ Acceptance test order:
 Do not mark an acceptance test passed without execution evidence. Report remaining blockers, exact commands and test results. Implement all approved requirements, including those not repeated in this outline. Never silently replace approved business rules with defaults. Keep the public demo clearly labeled; production go-live requires separate approval.
 
 Implement the temporary referral promotion in docs/referral-promotion.md, disabled by default, with separate budget, qualification, idempotency, ledger and acceptance tests. Do not enable actual bonuses until approved.
+
+Referral promotion update: the referring tester has only their initial 30 days following account activation to refer a new tester and have that tester join a campaign. Maximum two qualifying referrals per membership, not two every month. $5 per qualifying referral plus eligible first-campaign earnings match for that initial window. See docs/referral-promotion.md for qualification, cutoff and settlement rules. No live promotion until funded and enabled.
