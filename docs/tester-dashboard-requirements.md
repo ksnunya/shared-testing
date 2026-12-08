@@ -70,3 +70,6 @@ Provide Weekly, Monthly and All Time leaderboard views as specified in tester-re
 
 ## Leaderboard placement
 Leaderboard is accessible only through a dedicated tester navigation menu item. Do not display leaderboard rankings, position, previews, widgets or shortcuts on the tester overview/dashboard or other screens. Weekly, Monthly and All Time tabs and numerical tester IDs remain unchanged within the dedicated leaderboard page. Reward point totals may remain on the dashboard. This supersedes previous dashboard leaderboard placement instructions.
+
+## Reward total visibility
+A tester's personal reward point totals (available balance and lifetime total) are displayed only on their own tester dashboard. Remove personal totals from public profiles, other user-facing screens and developer views. Keep the dedicated leaderboard accessible only from the menu; period-specific ranking scores are leaderboard statistics, not personal reward balance widgets. Retain the internal ledger and authorized administrative access for auditing. This supersedes any earlier public-profile lifetime-points display proposal.
