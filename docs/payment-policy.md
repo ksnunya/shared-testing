@@ -31,3 +31,6 @@ Owner-provided public payment profile: https://stripe.com/@sharedtesting . This 
 
 ## USDC payment option
 Owner reports enabling USDC payments in Stripe. Support USDC as an additional developer funding method where Stripe and the marketplace configuration permit it. Maintain campaign principal, platform fees, balances and compensation ledger in USD. Verify actual settlement currency, supported checkout flow, refunds, webhook events and reconciliation in sandbox before activation. USD tester payouts remain the recommended initial configuration; USDC payouts require separate owner approval and provider eligibility verification. No direct wallet custody or live cryptocurrency transfers in the demo.
+
+## Fee display clarification
+Do not display the 10.86% fee percentage to developers or testers or in public checkout/terms. Show the monetary Shared Testing fee and the full campaign cost before funding. Keep the approved percentage internally for calculations and accounting. This does not change the fee formula or add a second fee at checkout.
