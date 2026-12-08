@@ -34,3 +34,5 @@ Owner reports enabling USDC payments in Stripe. Support USDC as an additional de
 
 ## Fee display clarification
 Do not display the 10.86% fee percentage to developers or testers or in public checkout/terms. Show the monetary Shared Testing fee and the full campaign cost before funding. Keep the approved percentage internally for calculations and accounting. This does not change the fee formula or add a second fee at checkout.
+
+Owner clarification: remove only the percent symbol from the developer fee label, retaining the numeric 10.86 and monetary fee amount. This supersedes the earlier amount-only display instruction. The calculation remains unchanged.
