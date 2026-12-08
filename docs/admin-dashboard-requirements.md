@@ -5,3 +5,7 @@ Support audited reward point ledger corrections, configurable future award value
 
 ## Docs and future staffing
 Add a dedicated Docs section for administrator guides and platform policies, with authorized publishing/version management, audit history and role-specific visibility. Maintain Weekly, Monthly and All Time leaderboard periods. Future staffing initiative may recruit reliable high-performing testers for paid platform operations and coverage if traction and budget justify it. Human review and a separate opt-in hiring process are required; do not automatically hire by rating, points or leaderboard placement. No current jobs or employment promises. Staffing and employment policies remain future work.
+
+
+## External opportunities
+Implement the separate Other Opportunities tester menu and administrator-managed listings described in docs/external-opportunities.md. No active external referral URLs until supplied and verified.
