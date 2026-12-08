@@ -19,3 +19,5 @@ Acceptance test order:
 12. Accessibility, mobile, concurrency, error handling, security tests, restart persistence, deployment smoke tests and complete end-to-end scenarios.
 
 Do not mark an acceptance test passed without execution evidence. Report remaining blockers, exact commands and test results. Implement all approved requirements, including those not repeated in this outline. Never silently replace approved business rules with defaults. Keep the public demo clearly labeled; production go-live requires separate approval.
+
+Implement the temporary referral promotion in docs/referral-promotion.md, disabled by default, with separate budget, qualification, idempotency, ledger and acceptance tests. Do not enable actual bonuses until approved.
