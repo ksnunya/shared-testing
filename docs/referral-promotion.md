@@ -30,3 +30,6 @@ Referral rewards are single-level only. A tester may earn a $5 bonus and eligibl
 
 ## Launch sequencing override
 Internal referral bonuses remain disabled during startup clipping acquisition. Do not activate until both 100 registered applications and 20 active developers are reached and operator separately approves funding and activation. See startup-outreach-and-launch.md.
+
+## Referral progress visualization
+Each referral milestone changes appearance when its underlying qualifying event is verified: green with checkmark for completed, gold for current, neutral gray for waiting. Display explicit text status as well as color. Track each direct referral separately in production; derive states from verified activation, qualifying campaign join, eligible earnings and settlement, not tester-controlled toggles. The Docs demonstration may offer a clearly labeled fictional preview while the promotion is inactive.
