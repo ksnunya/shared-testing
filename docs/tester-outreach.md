@@ -1,0 +1,12 @@
+# Tester outreach
+
+## Core message
+Get paid for testing, not just finding bugs.
+
+Shared Testing is designed for people interested in meaningful software testing, including beginners and aspiring QA professionals. You don't need to find a bug to earn campaign compensation. Complete the agreed testing tasks, follow instructions and provide honest feedback and required evidence. Successful tests and documented problems both count as meaningful work. Compensation, requirements and payment timelines are shown before you join. Registration does not guarantee campaign availability or earnings; eligibility and available slots apply. Properly documented qualifying blocking crashes count as completion at full campaign compensation under the platform rules.
+
+## Recruitment copy (prelaunch)
+Interested in software testing? Shared Testing is building a community where you can complete structured paid testing campaigns, provide honest feedback and build a professional testing profile. No prior QA experience required for standard campaigns at launch. You do not need to discover a bug to qualify for compensation for properly completed work. See the campaign terms and compensation before joining. Registration is not open yet. Preview the platform at https://shared-testing-preview.onrender.com/testers.html .
+
+## Outreach guardrails
+Do not promise steady work, guaranteed earnings, immediate acceptance or payment irrespective of completion. Distinguish the 72-hour developer review window and subsequent 72-hour payment initiation target from bank settlement. Do not claim competitors universally pay only for bugs. Future employment opportunities are not current openings. No paid public reviews. Replace prelaunch wording only after actual launch approval.
