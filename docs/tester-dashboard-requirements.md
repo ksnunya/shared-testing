@@ -146,3 +146,6 @@ My campaigns includes active campaigns, completed campaigns, overall tester rati
 
 ## Inline campaign ratings
 Supersedes separate rating sections in My campaigns: show the campaign's own rating icon and score (or pending status) directly on its completed campaign row, alongside campaign ID and compensation status. Expand that same row for survey scores, rating review and payment detail access. Do not duplicate campaigns in a separate ratings list. Overall reputation remains on the dashboard and profile. Unreviewed scores are excluded from overall reputation.
+
+## Separate profile display and editing
+Tester Settings contains only editable profile controls (including a small icon preview with upload/remove), account email and other account preferences. Do not duplicate the public profile display, achievement cards, ratings, campaign history or milestone navigation in Settings. Public profile page shows the read-only profile preview and achievements; edit controls belong in Settings.
