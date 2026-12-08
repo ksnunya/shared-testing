@@ -160,3 +160,6 @@ Standard campaigns must not require a minimum rating, prior testing experience, 
 
 ## Rating icons
 Follow docs/rating-icons.md. Preserve internal rating scale; hide the /5 denominator for displayed aggregates. Recalculate tester icons in either direction. Separate developer identity and earned achievements; no ordinary campaign access restrictions.
+
+## Universal campaign minimum
+All campaign categories and distribution platforms require a minimum individual testing period of 14 days and at least three surveys. Display this on Find Campaigns and campaign details before joining; enforce at creation and funding on the server. Existing documented blocking crash completion exception remains applicable. Google Play specific additional requirements remain separate.
