@@ -112,3 +112,6 @@ Display small clickable app icons (approximately 40px) beside app names, with co
 
 ## Inclusive developer onboarding and centered public identity
 Welcome first-time developers, students, independent creators and experienced teams. Do not require professional experience, prior published apps or an existing portfolio for registration. Preserve ordinary assessment, campaign eligibility, funding and safety requirements. A new developer with no qualifying ratings is Not yet rated, never zero or an invented rating. Center the developer profile icon and public name, retain compact copyable public profile URL below the identity, and display About me only if a developer supplied a nonempty bio at registration or later profile editing. Proposed maximum bio length 500 characters; render as escaped plain text, permit editing/removal, omit empty section, do not publish private contact details. Registration and actual per-account profile persistence remain unavailable in static demo.
+
+## GitHub collaborative testing
+Follow docs/github-collaborative-testing.md for optional repository linking, authorized issue export, release-aware notifications, build-specific bug history, targeted retests and privacy-preserving presence. Google and Apple remain sign-in providers. Keep compensation and rating protections intact. No automatic deployments or unapproved data exports.
