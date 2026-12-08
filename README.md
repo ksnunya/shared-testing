@@ -23,3 +23,5 @@ Staging currently counts campaign joins in a Monday–Sunday UTC calendar week, 
 `render.yaml` defines a separate free web service and a free, internally accessible PostgreSQL database. Supply synthetic passwords through Render environment variables. The server checks `/health` against PostgreSQL after migrations run. The existing static preview is external to this Blueprint. Free PostgreSQL instances have a limited lifetime.
 
 Public account creation, funding authorization, and actual financial transactions are disabled. Evidence uploads and the full approved role workflows are still in development.
+
+Private survey media and application icon uploads require a private S3-compatible bucket configured through `EVIDENCE_BUCKET`, `EVIDENCE_REGION`, optional `EVIDENCE_ENDPOINT`, and write/read credentials supplied through the AWS SDK environment credential chain. Review access yields a 60-second signed download. Staging uses a `synthetic/` prefix. No bucket is provisioned by the Render Blueprint.

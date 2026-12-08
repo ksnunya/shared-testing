@@ -4,7 +4,8 @@ import { readFile } from 'node:fs/promises';
 import { openDatabase } from './db/database.mjs';
 import { getSession, login, revokeSession } from './lib/accounts.mjs';
 import { tokenDigest } from './lib/credentials.mjs';
-import { dispatch } from './lib/workflows.mjs';
+import { dispatch, uploadMedia } from './lib/workflows.mjs';
+import { createSandboxCheckout, reconcileSandboxEvent } from './lib/stripe-sandbox.mjs';
 
 const database = openDatabase();
 const port = Number(process.env.PORT || 3000);
@@ -26,19 +27,24 @@ function json(response, status, data) {
   response.end(JSON.stringify(data));
 }
 
-async function body(request) {
-  if (request.headers['content-type']?.split(';')[0] !== 'application/json') {
-    throw Object.assign(new Error('Expected a JSON request'), { status: 415 });
-  }
+async function readBytes(request, limit) {
   const chunks = [];
   let length = 0;
   for await (const chunk of request) {
     length += chunk.length;
-    if (length > 256 * 1024) throw Object.assign(new Error('Request too large'), { status: 413 });
+    if (length > limit) throw Object.assign(new Error('Request too large'), { status: 413 });
     chunks.push(chunk);
   }
+  return Buffer.concat(chunks);
+}
+
+async function body(request) {
+  if (request.headers['content-type']?.split(';')[0] !== 'application/json') {
+    throw Object.assign(new Error('Expected a JSON request'), { status: 415 });
+  }
+  const bytes = await readBytes(request, 256 * 1024);
   try {
-    const value = JSON.parse(Buffer.concat(chunks).toString('utf8'));
+    const value = JSON.parse(bytes.toString('utf8'));
     if (!value || Array.isArray(value) || typeof value !== 'object') throw new Error();
     return value;
   } catch {
@@ -61,7 +67,9 @@ async function publicProfile(path) {
   const result = await database.query(`SELECT a.role, a.tester_display_id AS tester_id,
     p.display_name, p.headline, p.bio, p.skills, p.platforms, p.accent_color,
     CASE WHEN a.role = 'tester' THEN (SELECT count(*) FROM enrollment
-      WHERE tester_id = a.id AND state = 'complete') END AS completed_campaigns
+      WHERE tester_id = a.id AND state = 'complete') END AS completed_campaigns,
+    CASE WHEN a.role = 'tester' THEN (SELECT avg(score)::float8 FROM finalized_enrollment_rating
+      WHERE tester_id = a.id) END AS verified_rating
     FROM professional_profile p JOIN account a ON a.id = p.account_id
     WHERE p.visible AND a.disabled_at IS NULL AND
       (($1::int IS NOT NULL AND a.role = 'tester' AND a.tester_display_id = $1)
@@ -75,7 +83,8 @@ const server = createServer(async (request, response) => {
   response.setHeader('Referrer-Policy', 'no-referrer');
   response.setHeader('X-Frame-Options', 'DENY');
   response.setHeader('X-Robots-Tag', 'noindex, nofollow');
-  const path = new URL(request.url, origin).pathname;
+  const url = new URL(request.url, origin);
+  const path = url.pathname;
   try {
     if (request.method === 'GET' && path === '/health') {
       await database.query('SELECT 1 FROM schema_migration LIMIT 1');
@@ -97,6 +106,10 @@ const server = createServer(async (request, response) => {
     }
     if (!path.startsWith('/api/')) return json(response, 404, { error: 'Not found' });
     response.setHeader('Cache-Control', 'no-store');
+    if (path === '/api/stripe/sandbox-webhook' && request.method === 'POST') {
+      const raw = await readBytes(request, 256 * 1024);
+      return json(response, 200, await reconcileSandboxEvent(database, raw, request.headers['stripe-signature']));
+    }
     if (!['GET', 'POST'].includes(request.method)) return json(response, 405, { error: 'Method unavailable' });
     if (request.method === 'POST' && request.headers.origin !== origin) {
       return json(response, 403, { error: 'Origin check failed' });
@@ -129,6 +142,16 @@ const server = createServer(async (request, response) => {
       await revokeSession(database, sessionToken);
       response.setHeader('Set-Cookie', sessionCookie('', 0));
       return json(response, 200, { signedOut: true });
+    }
+    if (path === '/api/media' && request.method === 'POST') {
+      const input = Object.fromEntries(url.searchParams);
+      const limit = input.kind === 'icon' ? 1_500_000 : 10_000_000;
+      const file = await readBytes(request, limit);
+      return json(response, 201, await uploadMedia(database, account, input, request.headers['content-type'], file));
+    }
+    if (path === '/api/stripe/sandbox-checkout' && request.method === 'POST') {
+      const data = await body(request);
+      return json(response, 201, await createSandboxCheckout(database, account, data.campaignId, origin));
     }
     const result = await dispatch(database, account, path, request.method,
       request.method === 'POST' ? await body(request) : {});

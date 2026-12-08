@@ -16,6 +16,18 @@ async function request(path, data) {
   return result;
 }
 
+async function upload(file, fields) {
+  if (!file) throw new Error('Choose a file first');
+  const response = await fetch('/api/media?' + new URLSearchParams(fields), {
+    method: 'POST',
+    headers: { 'Content-Type': file.type, 'X-CSRF-Token': csrf || '' },
+    body: file,
+  });
+  const result = await response.json();
+  if (!response.ok) throw new Error(result.error);
+  return result;
+}
+
 function report(error) {
   status.textContent = error.message;
 }
@@ -154,12 +166,38 @@ async function load() {
     [account.testerId, account.email, account.role].filter(Boolean).join(' · ');
   actions.replaceChildren();
   const campaigns = await request('campaigns');
-  catalogue('Campaigns', actions, campaigns, 'Campaign ID');
+  const campaignSection = catalogue('Campaigns', actions, campaigns, 'Campaign ID');
+  for (const campaign of campaigns) {
+    if (account.role === 'developer' && campaign.state === 'draft') {
+      button(`Publish synthetic campaign: ${campaign.title}`, campaignSection, async () => {
+        await request('campaigns/publish-synthetic', { campaignId: campaign.id });
+        await load();
+      });
+    }
+    if (account.role === 'tester' && campaign.state === 'published') {
+      button(`Join ${campaign.title}`, campaignSection, async () => {
+        await request('join', { campaignId: campaign.id });
+        await load();
+      });
+    }
+  }
   let categories;
   if (account.role !== 'tester') {
     const applications = await request('applications');
     categories = await request('assessment-categories');
     catalogue('Applications', actions, applications, 'Application ID');
+    if (account.role === 'developer') {
+      for (const application of applications) {
+        const label = element('label', `Replace icon for ${application.name}`, actions);
+        const file = element('input', '', label);
+        file.type = 'file';
+        file.accept = 'image/png,image/jpeg,image/webp';
+        button('Upload icon', label, async () => {
+          await upload(file.files[0], { kind: 'icon', applicationId: application.id });
+          status.textContent = 'Icon saved.';
+        });
+      }
+    }
     applicationAssessments(applications, categories, account.role === 'administrator');
   }
   if (account.role === 'developer') {
@@ -221,6 +259,18 @@ function openSurvey(row) {
           (question.type === 'yes/no' ? (previous == null ? '' : previous ? 'Yes' : 'No') : String(previous ?? '')) === value;
       }
     } else field.value = row.answers?.[index] ?? '';
+    if (question.evidence !== 'not requested') {
+      const evidence = element('label', 'Attach evidence (screenshot)', actions);
+      const file = element('input', '', evidence);
+      file.type = 'file';
+      file.accept = 'image/png,image/jpeg,image/webp,video/mp4';
+      button('Upload evidence', evidence, async () => {
+        await upload(file.files[0], {
+          kind: 'survey', enrollmentId: row.id, surveyId: row.survey_id, questionIndex: index,
+        });
+        status.textContent = 'Evidence saved.';
+      });
+    }
     return () => {
       if (field.multiple) return Array.from(field.selectedOptions, option => option.value);
       if (field.value === '') return null;

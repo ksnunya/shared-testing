@@ -2,6 +2,7 @@ import assert from 'node:assert/strict';
 import { randomUUID } from 'node:crypto';
 import { openDatabase } from './database.mjs';
 import { migrationFiles, verifyMigrationHistory } from './migration-files.mjs';
+import { checkConcurrency } from './check-concurrency.mjs';
 
 const pool = openDatabase();
 const client = await pool.connect();
@@ -43,6 +44,7 @@ try {
   const persisted = await client.query('SELECT id FROM account WHERE id IN ($1, $2)', [testerId, developerId]);
   assert.equal(persisted.rowCount, 0);
   console.log('PostgreSQL integration check passed; rollback verified.');
+  await checkConcurrency(pool);
 } finally {
   try { await client.query('ROLLBACK'); } finally {
     client.release();
