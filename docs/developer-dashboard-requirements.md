@@ -42,3 +42,6 @@ Use a compact icon-only message control immediately adjacent to the person's nam
 
 ## Tester identification
 Display a unique four-digit tester ID (preserve leading zeros) followed immediately by the tester's email address in authorized tester account and developer participant views. Keep the compact message icon adjacent. Email visibility is limited to the tester, developers managing that tester's campaign, and authorized administrators; do not expose it on public profiles or unrelated campaign listings. This supersedes earlier email non-disclosure language for these specific authorized views only. Use a separate immutable internal identifier for database relationships; never use the four-digit display ID as authentication. Assign tester display IDs sequentially starting at 1010, then 1011, 1012, and so on through 9999. This provides 8,990 distinct IDs. Allocate atomically to prevent duplicates; do not silently reuse IDs or extend the format if capacity is reached.
+
+## Docs navigation
+Add a dedicated Docs section with developer guides for application/campaign creation, survey building, participant management, rating reviews, crash compensation, payment timelines, messaging, support and platform policies. Show only role-appropriate documentation; retain existing private workspace access restrictions.
