@@ -128,3 +128,6 @@ Make paid and pending totals on Overview clickable and open corresponding earnin
 
 ## Tester Docs and orientation acknowledgment
 Tester Docs shows the video acknowledgment with required initials, verified account email and explicit agreement, plus privacy/terms links. Move explanatory campaign, reward, referral examples and AI evaluation walkthroughs into the orientation video and transcript; do not display them as long Docs pages. Follow docs/tester-orientation-material.md. Require verified full playback, acknowledgment and orientation survey before first enrollment. Store a versioned, access-controlled acknowledgment record and provide a copy. No actual signature collection or enrollment in public demo. Future inactive referral promotion is illustrative only.
+
+## PDF document library
+Additional tester-facing documents will be added to Docs as actual PDF files, with concise document titles, version/date, and View PDF and Download PDF controls. Do not reproduce lengthy instructional material as dashboard page text. Keep the orientation acknowledgment as a separate interactive form. Restrict campaign-specific or private documents to authorized users; only approved public PDFs may be served publicly. Add documents as approved; no placeholder or fictional PDF files required.
