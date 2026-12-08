@@ -24,3 +24,6 @@ Referral rewards are single-level only. A tester may earn a $5 bonus and eligibl
 
 ## Tester onboarding and positioning
 Get paid for meaningful testing, not gameplay or watching videos for rewards. Standard campaigns are open to beginners; compensation and required work are disclosed before enrollment. Initial platform applications are intended to be simple, manageable assignments. Do not claim comparative affordability or superior pay without substantiated like-for-like evidence. Before joining their first campaign, every tester must watch the introductory video in full and answer a short orientation survey. This is a one-time orientation requirement, not an entrance examination or ongoing paid video-watching task. No guarantee of campaign availability or income.
+
+## Startup outreach sequencing
+Use operator-funded clipping outreach first; the internal referral promotion is not active until both startup acquisition milestones are met and the operator approves activation. See startup-outreach-and-launch.md. Do not advertise a live referral bonus prematurely.
