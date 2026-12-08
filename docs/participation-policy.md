@@ -4,3 +4,6 @@ Draft public-facing terms reflecting approved product rules, not legal certifica
 ## Tester compensation and access
 You don't need to find a bug to earn campaign compensation. Complete the agreed testing tasks, follow instructions and provide honest feedback and required evidence. Successful tests and documented problems both count as meaningful work. Compensation, requirements and payment timelines are shown before you join. Registration does not guarantee campaign availability or earnings; eligibility and available slots apply. Properly documented qualifying blocking crashes count as completion at full campaign compensation under the platform rules.
 Open participation at launch does not require prior QA experience or an established rating for standard campaigns. No obligation to find defects, leave positive feedback or submit a public review. Compensation remains subject to eligible completion and review under the payment policy.
+
+## First campaign orientation
+Before first campaign enrollment, testers must watch the complete introductory video and answer a brief orientation survey. Browsing remains available; this is a one-time orientation, not a prior-experience requirement or an ongoing video-watching task. See tester-dashboard-requirements.md for the enrollment gate.
