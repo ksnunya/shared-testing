@@ -10,3 +10,6 @@ Quality gate: prioritize complete functional and security testing before opening
 
 ## Active beta and feedback
 Apply docs/beta-testing-and-feedback.md: owner-first active beta, defect iteration, screenshot/recording assets, dedicated tester Compensation and optional App feedback pages, private admin feedback review and fair aggregate publication only after approval. Keep separate referral savings reserve and existing milestone gate. Test optional fields, persistence, permissions and aggregate integrity. Production remains separate.
+
+## Initial developer beta cohort
+Recruit 15 developers to help test Shared Testing itself. Each qualifying participant may receive up to $100 toward one campaign, creating a maximum $1,500 initial promotional credit commitment. This is the initial cohort target and award limit, not the existing 20-active-developer referral milestone. Their campaigns are intended to seed genuine application testing opportunities and attract testers. No guarantee that every recruited developer will qualify, redeem or publish. Reserve funds before issuing credits; count only genuine verified apps and active developers toward milestone reporting. Track invitations, beta participation, qualification, credit issuance/redemption, and campaign activation separately. Do not require favorable feedback. No live awards until funded and authorized.
