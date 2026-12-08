@@ -14,7 +14,7 @@ node --env-file=.env db/seed.mjs
 node --env-file=.env server.mjs
 ```
 
-Open `http://localhost:3000/staging.html` and use `tester@example.test`, `developer@example.test`, or `admin@example.test` with the corresponding configured password. Seeding creates missing accounts and leaves existing passwords untouched. Run `npm test` for unit tests. These are independent of the sequential acceptance checks in `AGENTS.md`.
+Open `http://localhost:3000/staging.html` and use `tester@example.test`, `developer@example.test`, or `admin@example.test` with the corresponding configured password. Seeding creates missing accounts and leaves existing passwords untouched. Run `npm test` for unit tests and `node --env-file=.env db/check.mjs` for a PostgreSQL integration check using rolled-back fixtures. These are independent of the sequential acceptance checks in `AGENTS.md`.
 
 ## Render staging
 

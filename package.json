@@ -7,6 +7,7 @@
     "start": "node server.mjs",
     "migrate": "node db/migrate.mjs",
     "seed": "node db/seed.mjs",
+    "test:postgres": "node db/check.mjs",
     "test": "node --test"
   },
   "dependencies": { "pg": "^8.16.3" }

@@ -66,6 +66,86 @@ function catalogue(title, parent, items, idLabel) {
   return section;
 }
 
+function selectField(parent, title, choices) {
+  const label = element('label', title, parent);
+  const select = element('select', '', label);
+  for (const [value, text] of choices) element('option', text, select).value = value;
+  return select;
+}
+
+function applicationAssessments(applications, categories, administrator) {
+  const section = element('section', '', actions);
+  element('h2', administrator ? 'Independent assessment' : 'Developer self-assessment', section);
+  if (!applications.length) return;
+  const application = selectField(section, 'Application', applications.map(app => [app.id, app.name]));
+  const version = element('input', '', element('label', 'Application build version', section));
+  const fields = categories.map(category => {
+    const fieldset = element('fieldset', '', section);
+    element('legend', category, fieldset);
+    const score = selectField(fieldset, 'Score', [['', 'Select a score'], ...[1, 2, 3, 4, 5].map(n => [n, n])]);
+    const observed = element('textarea', '', element('label', 'Observed result', fieldset));
+    const steps = element('textarea', '', element('label', 'Reproduction steps', fieldset));
+    return { category, score, observed, steps };
+  });
+  button('Record assessment', section, async () => {
+    const result = await request('assessment', {
+      applicationId: application.value,
+      buildVersion: version.value,
+      scores: Object.fromEntries(fields.map(field => [field.category, Number(field.score.value)])),
+      evidence: Object.fromEntries(fields.map(field => [field.category, {
+        observedResult: field.observed.value, reproductionSteps: field.steps.value,
+      }])),
+    });
+    status.textContent = `Assessment recorded. Mean score ${result.meanScore.toFixed(2)}. Funding authorization is disabled.`;
+  });
+  if (administrator) {
+    element('h3', 'Configure assessment thresholds', section);
+    inputs(section, categories.map(category => [category, category, 'number']), async values => {
+      await request('assessment-thresholds', {
+        thresholds: Object.fromEntries(Object.entries(values).map(([key, value]) => [key, Number(value)])),
+      });
+      status.textContent = 'Draft thresholds recorded. Funding authorization is disabled.';
+    });
+  }
+}
+
+function surveyBuilder(campaigns, categories) {
+  const drafts = campaigns.filter(campaign => campaign.state === 'draft');
+  if (!drafts.length) return;
+  const section = element('section', '', actions);
+  element('h2', 'Survey Builder', section);
+  const campaign = selectField(section, 'Campaign', drafts.map(draft => [draft.id, draft.title]));
+  const title = element('input', '', element('label', 'Survey title', section));
+  const questions = element('div', '', section);
+  const readers = [];
+  function addQuestion() {
+    const group = element('fieldset', '', questions);
+    element('legend', `Question ${readers.length + 1}`, group);
+    const category = selectField(group, 'Assessment category', categories.map(value => [value, value]));
+    const prompt = element('textarea', '', element('label', 'Question prompt', group));
+    const types = ['yes/no', 'rating', 'single choice', 'multiple choice', 'text'];
+    const type = selectField(group, 'Answer type', types.map(value => [value, value === 'rating' ? 'Rating 1–5' : value]));
+    const required = selectField(group, 'Answer requirement', [['yes', 'Required'], ['no', 'Optional']]);
+    const evidenceModes = ['not requested', 'optional', 'required'];
+    const evidence = selectField(group, 'Screenshot evidence', evidenceModes.map(value => [value, value]));
+    const choiceLabel = element('label', 'Choices, one per line', group);
+    const choices = element('textarea', '', choiceLabel);
+    choiceLabel.hidden = true;
+    type.addEventListener('change', () => { choiceLabel.hidden = !type.value.endsWith('choice'); });
+    readers.push(() => ({ category: category.value, prompt: prompt.value, type: type.value,
+      required: required.value === 'yes', evidence: evidence.value,
+      choices: choices.value.split('\n').map(value => value.trim()).filter(Boolean),
+    }));
+  }
+  addQuestion();
+  button('Add Question', section, addQuestion);
+  button('Save Survey', section, async () => {
+    await request('surveys', { campaignId: campaign.value, title: title.value, questions: readers.map(read => read()) });
+    await load();
+    status.textContent = 'Survey draft saved.';
+  });
+}
+
 async function load() {
   const account = await request('account');
   signin.hidden = true;
@@ -75,8 +155,12 @@ async function load() {
   actions.replaceChildren();
   const campaigns = await request('campaigns');
   catalogue('Campaigns', actions, campaigns, 'Campaign ID');
+  let categories;
   if (account.role !== 'tester') {
-    catalogue('Applications', actions, await request('applications'), 'Application ID');
+    const applications = await request('applications');
+    categories = await request('assessment-categories');
+    catalogue('Applications', actions, applications, 'Application ID');
+    applicationAssessments(applications, categories, account.role === 'administrator');
   }
   if (account.role === 'developer') {
     const apps = element('section', '', actions);
@@ -99,6 +183,7 @@ async function load() {
       await load();
       status.textContent = 'Campaign draft saved. Funding authorization is disabled.';
     });
+    surveyBuilder(campaigns, categories);
   }
   if (account.role === 'tester') {
     const assignments = await request('assignments');

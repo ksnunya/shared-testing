@@ -54,6 +54,22 @@ function cookie(request) {
   return request.headers.cookie?.split(/;\s*/).find(pair => pair.startsWith(cookieName + '='))?.slice(cookieName.length + 1);
 }
 
+async function publicProfile(path) {
+  const tester = /^\/tester\/(\d{4})$/.exec(path);
+  const developer = /^\/developer\/([0-9a-f]{8}(?:-[0-9a-f]{4}){3}-[0-9a-f]{12})$/.exec(path);
+  if (!tester && !developer) return undefined;
+  const result = await database.query(`SELECT a.role, a.tester_display_id AS tester_id,
+    p.display_name, p.headline, p.bio, p.skills, p.platforms, p.accent_color,
+    CASE WHEN a.role = 'tester' THEN (SELECT count(*) FROM enrollment
+      WHERE tester_id = a.id AND state = 'complete') END AS completed_campaigns
+    FROM professional_profile p JOIN account a ON a.id = p.account_id
+    WHERE p.visible AND a.disabled_at IS NULL AND
+      (($1::int IS NOT NULL AND a.role = 'tester' AND a.tester_display_id = $1)
+      OR ($2::uuid IS NOT NULL AND a.role = 'developer' AND p.public_slug = $2))`,
+  [tester?.[1] ?? null, developer?.[1] ?? null]);
+  return result.rows[0] || null;
+}
+
 const server = createServer(async (request, response) => {
   response.setHeader('X-Content-Type-Options', 'nosniff');
   response.setHeader('Referrer-Policy', 'no-referrer');
@@ -72,6 +88,12 @@ const server = createServer(async (request, response) => {
         'content-type': file.endsWith('.js') ? 'text/javascript; charset=utf-8' : 'text/html; charset=utf-8',
       });
       return response.end(content);
+    }
+    if (request.method === 'GET' && (path.startsWith('/tester/') || path.startsWith('/developer/'))) {
+      const profile = await publicProfile(path);
+      response.setHeader('Cache-Control', 'no-store');
+      if (!profile) return json(response, 404, { error: 'Profile unavailable' });
+      return json(response, 200, profile);
     }
     if (!path.startsWith('/api/')) return json(response, 404, { error: 'Not found' });
     response.setHeader('Cache-Control', 'no-store');
