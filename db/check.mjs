@@ -34,6 +34,15 @@ try {
   [application.rows[0].id, `integration-${randomUUID()}`]);
   const enrollment = await client.query('SELECT * FROM join_campaign($1, $2)', [testerId, campaign.rows[0].id]);
   assert.equal(enrollment.rows[0].contracted_cents, 2500);
+  await client.query('SAVEPOINT verify_constraints');
+  await assert.rejects(client.query('UPDATE enrollment SET contracted_cents = 0 WHERE id = $1',
+    [enrollment.rows[0].id]), { code: '23514' });
+  await client.query('ROLLBACK TO SAVEPOINT verify_constraints');
+  await assert.rejects(client.query('INSERT INTO bookmark (tester_id, campaign_id) VALUES ($1, $2)',
+    [testerId, randomUUID()]), { code: '23503' });
+  await client.query('ROLLBACK TO SAVEPOINT verify_constraints');
+  await client.query('RELEASE SAVEPOINT verify_constraints');
+  console.log('PostgreSQL check and foreign key constraints verified.');
   await client.query('UPDATE reward_setting SET completion_points = 10 WHERE singleton');
   await client.query("UPDATE enrollment SET state = 'complete', completed_at = now() WHERE id = $1",
     [enrollment.rows[0].id]);

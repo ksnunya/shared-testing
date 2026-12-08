@@ -158,6 +158,76 @@ function surveyBuilder(campaigns, categories) {
   });
 }
 
+async function showDocs(administrator) {
+  actions.replaceChildren();
+  button('Back', actions, load);
+  element('h2', 'Docs', actions);
+  const search = element('input', '', element('label', 'Search documentation', actions));
+  search.type = 'search';
+  const documents = await request('docs');
+  const listings = element('div', '', actions);
+  function render() {
+    const term = search.value.trim().toLowerCase();
+    listings.replaceChildren();
+    for (const doc of documents.filter(item => `${item.title} ${item.body}`.toLowerCase().includes(term))) {
+      const version = element('details', '', listings);
+      element('summary', `${doc.title} · version ${doc.version}`, version);
+      element('pre', doc.body, version);
+    }
+    if (!listings.childElementCount) element('p', 'No documents found.', listings);
+  }
+  search.addEventListener('input', render);
+  render();
+  if (administrator) {
+    element('h3', 'Publish a document version', actions);
+    inputs(actions, [['slug', 'Document slug'], ['title', 'Title'], ['body', 'Content', 'textarea'],
+      ['audience', 'Audience (all, tester, developer, or administrator)']], async data => {
+      await request('docs', data);
+      await showDocs(true);
+      status.textContent = 'Document version published.';
+    });
+  }
+}
+
+async function showLeaderboard() {
+  actions.replaceChildren();
+  button('Back', actions, load);
+  element('h2', 'Leaderboard', actions);
+  const results = element('ol', '', actions);
+  async function show(period) {
+    const rows = await request('leaderboard', { period });
+    results.replaceChildren();
+    for (const row of rows) element('li', `${row.tester_id} · ${row.points} points`, results);
+    if (!rows.length) element('li', 'No opted-in scores for this period.', results);
+  }
+  for (const [period, label] of [['week', 'Weekly'], ['month', 'Monthly'], ['all', 'All Time']]) {
+    button(label, actions, () => show(period));
+  }
+  button('Opt in', actions, async () => { await request('leaderboard-consent', { optIn: true }); await show('week'); });
+  button('Opt out', actions, async () => { await request('leaderboard-consent', { optIn: false }); await show('week'); });
+  await show('week');
+}
+
+function crashForm(assignments) {
+  const active = [...new Map(assignments.filter(row => row.state === 'active').map(row => [row.id, row])).values()];
+  if (!active.length) return;
+  const section = element('section', '', actions);
+  element('h2', 'Report Application Crash', section);
+  const enrollment = selectField(section, 'Campaign', active.map(row => [row.id, row.title]));
+  const reasons = ['failed launch', 'unexpected close', 'frozen', 'repeated crash',
+    'installation failure', 'inaccessible feature', 'other'];
+  const reason = selectField(section, 'Crash reason', reasons.map(value => [value, value]));
+  const blocksCompletion = selectField(section, 'Does the crash block testing?', [['true', 'Yes'], ['false', 'No']]);
+  const explanation = element('input', '', element('label', 'Explanation for other reason', section));
+  inputs(section, [['steps', 'Reproduction steps', 'textarea'], ['evidence', 'Written evidence', 'textarea'],
+    ['device', 'Device and operating system'], ['buildVersion', 'Affected build version']], async data => {
+    await request('crash-report', { ...data, enrollmentId: enrollment.value, reason: reason.value,
+      explanation: explanation.value, blocksCompletion: blocksCompletion.value === 'true' });
+    await load();
+    status.textContent = 'Crash report submitted.';
+  });
+}
+
 async function load() {
   const account = await request('account');
   signin.hidden = true;
@@ -165,6 +235,10 @@ async function load() {
   document.querySelector('#identity').textContent =
     [account.testerId, account.email, account.role].filter(Boolean).join(' · ');
   actions.replaceChildren();
+  const navigation = element('nav', '', actions);
+  navigation.setAttribute('aria-label', 'Staging workspace navigation');
+  button('Docs', navigation, () => showDocs(account.role === 'administrator'));
+  if (account.role === 'tester') button('Leaderboard', navigation, showLeaderboard);
   const campaigns = await request('campaigns');
   const campaignSection = catalogue('Campaigns', actions, campaigns, 'Campaign ID');
   for (const campaign of campaigns) {
@@ -234,6 +308,7 @@ async function load() {
       }
     }
     if (!assignments.length) element('p', 'No assignments yet.', section);
+    crashForm(assignments);
   }
 }
 
