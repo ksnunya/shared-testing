@@ -33,3 +33,6 @@ Apply payment-policy.md, admin-dashboard-requirements.md, developer-rating-polic
 
 ## Participant communications
 Provide a Message Tester button in participant management, submission review and relevant payment/crash review views. Restrict conversations to the developer's own campaign and enrolled tester. Support replies, timestamps, unread indicators, notifications and retained conversation history. Show 72-hour review and subsequent 72-hour payment initiation deadlines and overdue indicators. Authorized administrators may review case-related communication. Do not expose private contact details or permit cross-campaign unauthorized access. Demo uses fictional messages only.
+
+## Compact communication controls
+Use a compact inline Message Tester button beside the participant name in existing participant, submission and payment rows/details. Do not use oversized standalone communication cards. Show a small unread indicator and open the conversation on demand. Preserve accessible labels, keyboard access and adequate touch targets.
