@@ -140,3 +140,6 @@ Use a single My campaigns menu entry containing separate Active campaigns and Co
 
 ## Combined earnings and compensation
 Use one Earnings navigation entry containing interactive earnings totals, payment history and an expandable Compensation policy section. Remove standalone Compensation navigation and redirect old links to Earnings. Keep individual payment details and review/settlement timeline available. Preserve existing compensation policy disclosures, including before campaign enrollment.
+
+## Campaign ratings navigation
+My campaigns includes active campaigns, completed campaigns, overall tester rating and ratings by campaign with expandable individual survey scores and rating review requests. Remove separate My ratings menu entry; redirect old links to My campaigns. Preserve all rating calculations and dispute controls.
