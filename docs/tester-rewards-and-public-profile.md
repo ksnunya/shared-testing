@@ -27,3 +27,6 @@ Leaderboard is accessible only through a dedicated tester navigation menu item. 
 
 ## Reward total visibility
 A tester's personal reward point totals (available balance and lifetime total) are displayed only on their own tester dashboard. Remove personal totals from public profiles, other user-facing screens and developer views. Keep the dedicated leaderboard accessible only from the menu; period-specific ranking scores are leaderboard statistics, not personal reward balance widgets. Retain the internal ledger and authorized administrative access for auditing. This supersedes any earlier public-profile lifetime-points display proposal.
+
+## Superseding decision: no tester leaderboard
+Do not implement or expose a tester leaderboard, period rankings, competitive points standings or associated navigation, API or public rank. This supersedes all previous leaderboard requirements. Retain private personal points, individual ratings, verified profile statistics and ordinary campaign access for new and experienced testers. Separate developer achievement icons are unaffected.
