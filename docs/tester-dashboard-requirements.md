@@ -67,3 +67,6 @@ Add reward points and history, leaderboard, rewards/raffles, special campaign of
 
 ## Leaderboard and Docs navigation
 Provide Weekly, Monthly and All Time leaderboard views as specified in tester-rewards-and-public-profile.md. Add a dedicated Docs section to tester navigation, containing platform guides, campaign participation rules, testing and evidence instructions, crash reporting, survey ratings, points/rewards, payment timelines, messaging/support, public profile guidance, privacy and terms. Docs are searchable, organized by topic, read-only for testers, and display current versions. Keep campaign-specific private instructions accessible only to authorized participants. Future employment opportunities may be presented separately if approved; do not imply employment is currently offered.
+
+## Leaderboard placement
+Leaderboard is accessible only through a dedicated tester navigation menu item. Do not display leaderboard rankings, position, previews, widgets or shortcuts on the tester overview/dashboard or other screens. Weekly, Monthly and All Time tabs and numerical tester IDs remain unchanged within the dedicated leaderboard page. Reward point totals may remain on the dashboard. This supersedes previous dashboard leaderboard placement instructions.
