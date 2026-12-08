@@ -9,3 +9,6 @@ Add a dedicated Docs section for administrator guides and platform policies, wit
 
 ## External opportunities
 Implement the separate Other Opportunities tester menu and administrator-managed listings described in docs/external-opportunities.md. No active external referral URLs until supplied and verified.
+
+## Launch acquisition milestones
+Track registered applications toward 100 and active developers toward 20. Both must be met before the internal referral promotion can be considered for activation. Use startup-outreach-and-launch.md for proposed metric definitions and quality gates. Clipping acquisition budget is separate from campaign funds.
