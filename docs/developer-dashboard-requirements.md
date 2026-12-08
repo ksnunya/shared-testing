@@ -1,0 +1,29 @@
+# Developer dashboard requirements
+
+Accepted design baseline from the Shared Testing design review. Existing approved rules in tester-dashboard-requirements.md remain authoritative. Do not reopen accepted designs merely because the user moved on without explicit approval; incorporate requested changes and commit accepted requirements as work progresses.
+
+## Dashboard overview
+Developer-only navigation: Overview, My Applications, My Campaigns, Survey Builder, Manage Testers, Review Submissions, Payments, Profile Customization, Support, Settings.
+Dashboard metrics: published applications, active campaigns, active testers, submissions to review, approved unpaid compensation, crash reports.
+Campaign table displays application icon/name, participant count and capacity, status and budget. Provide campaign creation and management entry points.
+Review queue includes survey submissions, crash reports, participant management and cases requiring action. Profile customization opens the developer's private branding editor and public profile preview.
+
+## Application and profile management
+Manage own applications, builds, access instructions and published campaigns. Application icons and personal icons maximum 1.5 MB each; PNG/JPEG/WebP, preview, replace/remove and fallback icon. Public developer profile supports display name, biography, logo, banner, accent color, professional links, featured applications and public campaign listings. Do not expose private developer dashboard, drafts, internal assessments or sensitive financial or tester data publicly.
+
+## Campaign and participant management
+Open participation at launch, maximum three active campaigns per tester across platform. Display each participant's individual enrollment time, 48-hour grace-period expiry, survey submission unlock, deadline and progress. Developer removal within 48 hours requires a single selected reason; Other requires text. No tester rating penalty for grace-period removal. Later removals require administrative review. Ending a campaign also requires a reason. Notify affected participants, retain audit trail and preserve payment obligations. No removal to evade earned compensation. First survey submission locked until 48 elapsed hours from enrollment, except documented crash reports.
+
+## Submission and crash review
+Provide review queue with submitted answers, evidence (screenshot), device and operating system, app version, timestamps and campaign requirements. Every submitted survey gets a standardized rating checklist: testing accuracy, evidence quality, completion and thoroughness, following instructions, timeliness. Developer selects 1–5 or N/A for each criterion; percentage weights are not displayed on the rating page. Internal weights are 30%, 25%, 20%, 15%, 10% respectively; normalize applicable weights. Scores below 3 require reason and evidence; N/A requires explanation. Average valid survey ratings for campaign rating and valid finalized campaign ratings for tester reputation.
+A sufficiently documented blocking crash is a completed testing outcome eligible for full contracted compensation; release active slot and enter payment review. No penalty for application failure, no requirement to finish inaccessible survey. Review crash evidence even during grace period; use N/A for inaccessible criteria. Developer or administrator approval moves compensation to pending payment. Preserve evidence and allow administrative dispute review.
+
+## Payments
+Separate submissions/compensation awaiting review, approved unpaid compensation and confirmed paid compensation. Show own campaign obligations, tester, amount, approval date, paid date, transaction reference and dispute status as applicable. Never mark funds paid without confirmation. Funding mechanism, platform fees and payment processing schedule remain undecided; no live payment functionality in demo.
+
+## Navigation and security
+Visible Back button in each workspace returns to originating screen without submitting; preserve drafts, warn on save failure and allow retry or explicit discard. Separate tester, developer and administrator menus. Enforce roles and ownership on backend/API and data queries; deny unauthorized direct URLs. Developer can access only their own private applications, campaigns and assigned submissions, not other developers' private records or tester compensation history. Public profiles and campaigns remain accessible as appropriate.
+Referral program deferred. Use fictional data in design review; no live registration, messages or payments. Production implementation and acceptance tests are still required.
+
+## Scope of acceptance
+This document commits the developer dashboard layout and established workflows. Detailed campaign scheduling, survey frequency, survey builder behavior, funding/revenue, account verification and administration policies may still require specification; do not treat these unresolved decisions as reasons to reopen the dashboard design.
