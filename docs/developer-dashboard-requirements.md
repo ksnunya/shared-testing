@@ -45,3 +45,7 @@ Display a unique four-digit tester ID (preserve leading zeros) followed immediat
 
 ## Docs navigation
 Add a dedicated Docs section with developer guides for application/campaign creation, survey building, participant management, rating reviews, crash compensation, payment timelines, messaging, support and platform policies. Show only role-appropriate documentation; retain existing private workspace access restrictions.
+
+
+## AI Agent Evaluation
+Support the campaign category and evaluation workflows in docs/ai-agent-evaluation.md. Category is distinct from distribution platform; reuse existing campaign policies. Add to acceptance testing.
