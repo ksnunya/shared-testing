@@ -10,3 +10,16 @@ Track referrer activation and referred tester activation separately. Use server-
 Fund promotion separately from developer campaign funds using operator startup capital. Track committed, pending, approved, paid and remaining promotional budget, atomic reservations and idempotent award records. Do not promise rewards beyond reserved budget. Admin must set program start/end date and total budget before enabling; disclose terms in advance, honor valid earned commitments after expiry. No global program dates, total budget or match dollar cap have been approved. Keep program disabled by default; synthetic data only in demo. No real money until payout, fraud controls, tax treatment and promotion terms are verified. Track cash referral rewards separately from points and campaign compensation.
 
 Example: two qualifying referrals each earning $15 in eligible compensation during their own initial 30 days result in $40 total referral bonuses ($10 fixed plus $30 matched). No third referral bonus.
+
+## Referral example: membership dates and sample payout
+
+All dates and amounts below are illustrative. Assume the temporary promotion is active and funded. The referring tester activates their account on January 1 at 9:00 AM UTC. Their referral eligibility expires January 31 at 9:00 AM UTC. They refer Tester 1024 on January 15 at 9:00 AM UTC, when Tester 1024 activates their account. Tester 1024 joins a campaign January 18, within the referrer's eligibility period, qualifying the referrer for the $5 bonus. Tester 1024's own matching earnings period runs January 15 at 9:00 AM UTC through February 14 at 9:00 AM UTC (exclusive). The referrer's January 31 cutoff prevents new referrals but does not terminate this already qualified match.
+
+| Date earned | Referred tester's earnings | Status at February 14 cutoff | Referrer's match |
+| --- | ---: | --- | ---: |
+| January 24 | $15.00 | Paid | $15.00 |
+| February 3 | $25.00 | Approved, unpaid | $25.00 after verified settlement |
+| February 12 | $20.00 | Under review | $20.00 if approved and paid |
+| February 16 | $30.00 | Earned after cutoff | $0.00 |
+
+Sample payout assumes all three eligible earnings amounts are ultimately approved and paid. The referred tester receives their own $60 of eligible campaign compensation, plus their later $30 campaign compensation normally. The referring tester receives $5 referral bonus plus $60 earnings match, for a total of $65. Example payout breakdown: $20 ($5 bonus + $15 match) after the first eligible campaign settles; $25 after the approved unpaid earnings settle; $20 after the reviewed earnings are approved and settle. No match on the February 16 earnings. No double payment of previously matched amounts. The maximum remains two qualifying referrals per referrer. Review or settlement after the cutoff does not extend the earnings period. Rejected earnings do not qualify. The dates of actual bonus disbursement depend on verified settlement and final payout rules; this example is not a promise of earnings or payment on a particular date.
