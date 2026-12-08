@@ -136,3 +136,6 @@ Render the five editable starter application questions first, then up to two add
 
 ## Orientation video survey walkthrough
 Use the updated docs/tester-orientation-material.md narration and storyboard. Explain five starter questions plus two additions (seven app questions maximum), four locked Google Play questions at the end (eleven testing questions maximum), the purpose of each, honest completion for compensation, and documented app-failure exceptions. Show the final developer rating separately. Do not change the existing five-question orientation quiz without approval. Actual footage and video production remain pending.
+
+## Developer introduction video
+Follow docs/developer-introduction-video.md. Explain the survey limits, protected Google Play prompts and how structured closed testing may help developers prepare for future production access. Never guarantee Google approval. Recording remains pending.
