@@ -99,3 +99,6 @@ Implement the separate Other Opportunities tester menu and administrator-managed
 
 ## AI Agent Evaluation
 Support the campaign category and evaluation workflows in docs/ai-agent-evaluation.md. Category is distinct from distribution platform; reuse existing campaign policies. Add to acceptance testing.
+
+## Mandatory first-campaign orientation
+Require completion of the full introductory video and submission of a short orientation survey before a tester can join their first campaign. Allow browsing and bookmarks before completion. Record video completion and survey submission separately; enforce both server-side at enrollment. Orientation is one-time, not a scored entrance examination, unless a later explicit rule establishes one. Support captions, accessible playback, saved progress, and reasonable accessibility accommodations for equivalent full-content completion. No rewards or payment for the orientation itself unless separately approved. Intro video and final survey questions are not yet supplied. Apply the same gate to invited testers. Do not block existing campaign access merely because a later video version is released.
