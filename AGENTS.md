@@ -142,3 +142,6 @@ Follow docs/developer-introduction-video.md. Explain the survey limits, protecte
 
 ## Optional post-publication tips
 Show a compact Tip Shared Testing button on each closed campaign card and detail view. Invite the developer to voluntarily tip after successful app publication. No obligation, no default selected amount, no effect on tester compensation, ratings, future access or publication decisions. Proposed recipient is Shared Testing; tips are distinct from campaign principal, unused campaign credit and site fees. Require explicit payment confirmation, separate ledger and receipt, verified settlement and applicable tax/processor treatment before live activation. Do not divert developer campaign funds or tester compensation. Demo opens a tip dialog with payment disabled. Production payment integration is pending.
+
+## Community publication milestones
+Follow docs/community-publications.md. Got Published! replaces the tip button on closed campaigns. Celebrate, save publication details, then Share to Community. Only admin and controlled share actions may post; emoji reactions only, no comments. Keep private participant data out of announcements.
