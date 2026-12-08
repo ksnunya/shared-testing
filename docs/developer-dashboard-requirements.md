@@ -36,3 +36,6 @@ Provide a Message Tester button in participant management, submission review and
 
 ## Compact communication controls
 Use a compact inline Message Tester button beside the participant name in existing participant, submission and payment rows/details. Do not use oversized standalone communication cards. Show a small unread indicator and open the conversation on demand. Preserve accessible labels, keyboard access and adequate touch targets.
+
+## Communication control refinement
+Use a compact icon-only message control immediately adjacent to the person's name, with a small unread count when applicable. Accessible label and tooltip must identify Message Developer or Message Tester as appropriate. Maintain adequate touch target; no full-width button, dedicated card or unnecessary horizontal expansion. This supersedes previous text-button presentation, not messaging functionality.
