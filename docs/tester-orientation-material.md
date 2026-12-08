@@ -28,3 +28,25 @@ All five responses required, no minimum score or entrance exam. Show explanatory
 Video file and final recorded footage pending. Do not unlock real enrollment using a demo survey.
 ## Orientation question visibility
 Do not preview or expose orientation questions, answer options, or solutions to participants before verified completion of the introductory video. Before completion show only the locked orientation survey step. Serve the questions through an authorized backend after video completion, not in the publicly delivered page source. The public demo must not expose the quiz. Maintain the existing one-time orientation gate and allow retries after unlocking.
+
+## Additional required video content and visual examples
+Move the tester-facing explanatory material previously shown in Docs into the recorded orientation video, including its captions and transcript. Explain the three active campaign limit, 48 elapsed hour grace period, minimum 14 days and three surveys per campaign, open standard participation with no rating or prior experience requirement, truthful successful and unsuccessful test findings, required evidence, contracted compensation, no guarantee of campaigns or earnings, documented blocking crashes at full compensation, 72 hours for developer review and the following 72 hours for payment initiation. Explain reward points as private personal progress, not cash.
+
+### Planned temporary referral promotion (not active)
+Clearly identify this section as an illustration of a future promotion, not an offer currently available. Show color-coded milestone animation: green with checkmark when a verified milestone completes, gold for current, gray for waiting. Each qualifying referral is tracked separately. Explain the referring tester's own first 30 days to refer, with the direct referral joining a campaign within that window, maximum two direct referrals lifetime. The earnings match applies to eligible campaign earnings during the referred tester's own first 30 days.
+
+Visual example: referrer activates January 1; referral eligibility ends January 31. Tester 1024 activates January 15 and joins January 18. Their matching earnings period ends February 14 after 30 elapsed days. Display this table:
+| Earned | Amount | Status at cutoff | Match |
+| --- | ---: | --- | --- |
+| Jan 24 | $15 | Paid | $15 |
+| Feb 3 | $25 | Approved, unpaid | $25 upon settlement |
+| Feb 12 | $20 | In review | $20 if approved and paid |
+| Feb 16 | $30 | After cutoff | $0 |
+
+Sample total $65: $5 qualifying referral bonus plus $60 matched eligible earnings, assuming all eligible work is approved and paid. Illustrate installments of $20, $25 and $20 as qualifying compensation settles. Tester 1024 keeps normal compensation. No new earnings qualify after the cutoff; already earned eligible unpaid or in-review amounts can settle later. Referrals are direct only: tester 1010 refers 1024, 1024 refers 1036; 1010 receives nothing from 1036 or 1024's referral bonuses/matches. No upstream or indirect rewards. Promotion remains inactive until separately authorized and funded.
+
+### AI Agent Evaluation
+Show instruction following, task completion, accuracy, observable reasoning, tool use, error recovery and safety. Demonstrate recording prompts, outputs, expected versus actual results and corrections. Use authorized sandbox accounts and fictional data. Training use requires disclosed purpose and appropriate consent. Compensation follows ordinary campaign rules.
+
+## Video acknowledgment and orientation gate
+After verified completion of the full orientation video, unlock the acknowledgment form under tester Docs. Exact statement: "I acknowledge that I watched the complete Shared Testing orientation video, understand the information presented, and agree to follow the applicable participation rules." Require initials and an email entry matching the authenticated verified account, plus an explicit Acknowledge and agree action. This is an acknowledgment of the video and applicable rules, not agreement to an inactive promotion or a waiver of legal rights. Store a durable server record with account ID, verified email, initials, UTC timestamp, video/version ID, acknowledgment text version and completion event. Restrict access to the tester and authorized administrators. Provide a retrievable copy. Do not treat initials/email alone as authentication. Do not permit completion before verified playback. Retain the five-question orientation survey, unlocked only after video completion, and require video, acknowledgment and survey before first campaign participation. No quiz questions displayed before unlock. The public fictional demo shows the acknowledgment fields disabled until an actual video is available. Preserve privacy and terms links; do not collect real signatures in this demo.
