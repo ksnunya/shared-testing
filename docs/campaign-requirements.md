@@ -12,4 +12,7 @@ Open participation initially; maximum three active campaigns per tester across p
 The reviewed interface includes survey title, assessment category, question prompt, answer type (yes/no, rating 1–5, single choice, multiple choice, text), required/optional setting, screenshot evidence setting (optional, required, not requested), Add Question and Save Survey. Categories: functionality, usability, reliability, performance, compatibility, accessibility, correctness and user experience. Preserve drafts and allow return without submission. These reviewed controls are part of the design baseline; more detailed scheduling or validation behavior may be specified separately.
 
 ## Scope
-Campaign creation layout and reviewed survey builder controls are accepted. Funding and payment processing, fee policy, and any unestablished scheduling rules remain open. No implementation or production functionality is certified by this document.
+Campaign creation layout and reviewed survey builder controls are accepted. Campaign funding, fee and payment initiation deadlines are established in payment-policy.md. Actual payout rail, production processor configuration and unestablished scheduling rules remain open. No implementation or production functionality is certified by this document.
+
+## Related policy documents
+Apply payment-policy.md, admin-dashboard-requirements.md, developer-rating-policy.md (developer rating on last survey), participation-policy.md, privacy-policy.md and terms-of-service.md. These supplement this document and supersede any older statement that the campaign funding method, platform fee or review/payment initiation deadlines are undecided. Public legal drafts require review before launch.
