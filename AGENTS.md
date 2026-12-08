@@ -163,3 +163,6 @@ Follow docs/rating-icons.md. Preserve internal rating scale; hide the /5 denomin
 
 ## Universal campaign minimum
 All campaign categories and distribution platforms require a minimum individual testing period of 14 days and at least three surveys. Display this on Find Campaigns and campaign details before joining; enforce at creation and funding on the server. Existing documented blocking crash completion exception remains applicable. Google Play specific additional requirements remain separate.
+
+## Superseding decision: no tester leaderboard
+Do not implement or expose a tester leaderboard, period rankings, competitive points standings or associated navigation, API or public rank. This supersedes all previous leaderboard requirements. Retain private personal points, individual ratings, verified profile statistics and ordinary campaign access for new and experienced testers. Separate developer achievement icons are unaffected.
