@@ -77,3 +77,6 @@ The administrator's displayed Campaign Funded amount is the gross amount paid by
 
 ## Final operator balance display override
 Shared Testing balance on the administrator dashboard means the actual balance reported by the designated business bank account, not calculated platform revenue, Stripe balance, campaign funds, or reserve balances. Use an authorized read-only bank balance integration if available and consented; display source and last successful refresh, mark stale/unavailable data explicitly, and never estimate it from fees. No processing costs or prior transfers metrics in the UI. Retain necessary processor cost and transfer accounting internally. Static preview uses an explicitly fictional bank balance. Bank connection/provider selection and actual integration remain pending; no bank credentials collected by Shared Testing.
+
+## Fee display clarification
+Do not display the 10.86% fee percentage to developers or testers or in public checkout/terms. Show the monetary Shared Testing fee and the full campaign cost before funding. Keep the approved percentage internally for calculations and accounting. This does not change the fee formula or add a second fee at checkout.
