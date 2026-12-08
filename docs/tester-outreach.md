@@ -10,3 +10,6 @@ Interested in software testing? Shared Testing is building a community where you
 
 ## Outreach guardrails
 Do not promise steady work, guaranteed earnings, immediate acceptance or payment irrespective of completion. Distinguish the 72-hour developer review window and subsequent 72-hour payment initiation target from bank settlement. Do not claim competitors universally pay only for bugs. Future employment opportunities are not current openings. No paid public reviews. Replace prelaunch wording only after actual launch approval.
+
+## Future launch promotion
+Temporary $5 qualifying referral bonus plus a match of the referred tester’s first eligible campaign earnings, subject to finalized funded terms. Do not advertise as active until enabled.
