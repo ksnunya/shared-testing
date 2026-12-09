@@ -21,7 +21,7 @@ export async function checkConcurrency(pool) {
         estimated_minutes, capacity, compensation_cents, deadline, state, test_funding_reference)
       SELECT $1, 'Fixture ' || n, 'Web', '1', 'Fixture', 'Browser', 'Fixture',
         10, 1, 100, now() + interval '5 days', 'published', 'fixture-' || n
-      FROM generate_series(1, 5) AS n RETURNING id`, [app.id])).rows;
+      FROM generate_series(1, 7) AS n RETURNING id`, [app.id])).rows;
 
     async function join(testerId, campaignId) {
       const client = await pool.connect();
@@ -38,16 +38,27 @@ export async function checkConcurrency(pool) {
     assert.match(capacity.find(result => result.status === 'rejected').reason.message, /No active testing slots/);
 
     const winner = testers[capacity.findIndex(result => result.status === 'fulfilled')];
-    await setup.query("UPDATE enrollment SET state = 'withdrawn' WHERE tester_id = $1", [winner.id]);
-    const weekly = await Promise.allSettled(campaigns.slice(1).map(campaign => join(winner.id, campaign.id)));
-    assert.equal(weekly.filter(result => result.status === 'fulfilled').length, 2);
-    for (const result of weekly.filter(result => result.status === 'rejected')) {
-      assert.match(result.reason.message, /Weekly campaign join limit/);
+    await setup.query("UPDATE enrollment SET state = 'withdrawn', joined_at = clock_timestamp() - interval '167 hours' WHERE tester_id = $1", [winner.id]);
+    const rolling = await Promise.allSettled(campaigns.slice(1).map(campaign => join(winner.id, campaign.id)));
+    assert.equal(rolling.filter(result => result.status === 'fulfilled').length, 2);
+    for (const result of rolling.filter(result => result.status === 'rejected')) {
+      assert.match(result.reason.message, /Rolling seven-day campaign join limit/);
     }
     const winnerRows = await setup.query('SELECT state FROM enrollment WHERE tester_id = $1', [winner.id]);
     assert.equal(winnerRows.rowCount, 3);
     assert.equal(winnerRows.rows.filter(row => row.state === 'active').length, 2);
-    console.log('PostgreSQL concurrent capacity and weekly quota checks passed.');
+    // Keep older campaigns active after their join events age out.
+    await setup.query("UPDATE enrollment SET joined_at = clock_timestamp() - interval '168 hours' WHERE tester_id = $1", [winner.id]);
+    const available = await setup.query(`SELECT id FROM campaign c WHERE NOT EXISTS (
+      SELECT 1 FROM enrollment e WHERE e.campaign_id = c.id
+    ) ORDER BY id`);
+    assert.equal(available.rowCount, 4);
+    const afterWindow = await Promise.allSettled(available.rows.map(campaign => join(winner.id, campaign.id)));
+    assert.equal(afterWindow.filter(result => result.status === 'fulfilled').length, 3);
+    assert.match(afterWindow.find(result => result.status === 'rejected').reason.message, /Rolling seven-day campaign join limit/);
+    const active = await setup.query("SELECT id FROM enrollment WHERE tester_id = $1 AND state = 'active'", [winner.id]);
+    assert.equal(active.rowCount, 5);
+    console.log('PostgreSQL concurrent capacity, rolling quota, expiry, and five simultaneous campaigns verified.');
   } finally {
     try {
       await setup.query('RESET search_path');

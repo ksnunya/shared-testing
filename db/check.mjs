@@ -43,12 +43,10 @@ try {
   await client.query('ROLLBACK TO SAVEPOINT verify_constraints');
   await client.query('RELEASE SAVEPOINT verify_constraints');
   console.log('PostgreSQL check and foreign key constraints verified.');
-  await client.query('UPDATE reward_setting SET completion_points = 10 WHERE singleton');
   await client.query("UPDATE enrollment SET state = 'complete', completed_at = now() WHERE id = $1",
     [enrollment.rows[0].id]);
-  const completion = await client.query(`SELECT c.state, r.points FROM compensation c JOIN reward_entry r
-    ON r.enrollment_id = c.enrollment_id WHERE c.enrollment_id = $1`, [enrollment.rows[0].id]);
-  assert.deepEqual(completion.rows, [{ state: 'under review', points: 10 }]);
+  const completion = await client.query(`SELECT state FROM compensation WHERE enrollment_id = $1`, [enrollment.rows[0].id]);
+  assert.deepEqual(completion.rows, [{ state: 'under review' }]);
   await client.query('ROLLBACK');
   const persisted = await client.query('SELECT id FROM account WHERE id IN ($1, $2)', [testerId, developerId]);
   assert.equal(persisted.rowCount, 0);

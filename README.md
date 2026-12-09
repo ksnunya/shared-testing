@@ -18,7 +18,7 @@ Open `http://localhost:3000/staging.html` and use `tester@example.test`, `develo
 
 ## Render staging
 
-Staging currently counts campaign joins in a Monday–Sunday UTC calendar week, pending confirmation of the week start, timezone, and calendar-versus-rolling interpretation. Withdrawals and removals retain their join event. Retrying an existing active enrollment does not create a join. Campaign capacity and submission deadlines still apply.
+Staging allows three new campaign joins in any rolling seven-day (168-hour) period. Testers may have more than three active campaigns at once. A join exactly 168 hours old has expired. Withdrawals and removals retain their join event. Retrying an existing active enrollment does not create a join. Campaign capacity and submission deadlines still apply.
 
 `render.yaml` defines a separate free web service and a free, internally accessible PostgreSQL database. Supply synthetic passwords through Render environment variables. The server checks `/health` against PostgreSQL after migrations run. The existing static preview is external to this Blueprint. Free PostgreSQL instances have a limited lifetime.
 

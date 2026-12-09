@@ -3,7 +3,7 @@
 Approved product baseline, December 7, 2026. Preserve approved requirements unless explicitly changed. This document specifies behavior; it does not certify implementation. Public demo uses fictional data only, no live registration, messages or payments.
 
 ## Dashboard and discovery
-Show available campaigns, active assignments, completed campaigns, tester rating, earnings, bookmarks, crash reporting, notifications and profile/settings. Search by developer, app or campaign; filter by platform, compensation, category, testing type and estimated duration; sort by newest, compensation, closing date or developer. Bookmark without reserving a slot. Maximum three campaign joins per tester per week, enforced atomically. Final submission, withdrawal, and removal release campaign capacity and retain the weekly join event. Payment review does not occupy a campaign slot.
+Show available campaigns, active assignments, completed campaigns, tester rating, earnings, bookmarks, crash reporting, notifications and profile/settings. Search by developer, app or campaign; filter by platform, compensation, category, testing type and estimated duration; sort by newest, compensation, closing date or developer. Bookmark without reserving a slot. Maximum three campaign joins per tester in any rolling seven-day period, enforced atomically. Final submission, withdrawal, and removal release campaign capacity and retain the weekly join event. Payment review does not occupy a campaign slot.
 
 ## Earnings
 Show Total Paid Across Campaigns (confirmed payments only) and Pending Payment (developer or administrator approved but unpaid). No available/withdrawable balance. Payment history includes campaign, developer, amount, approval date, paid date and transaction reference. Under review, pending payment, paid, disputed and rejected are distinct states.
@@ -62,14 +62,9 @@ Use a compact icon-only message control immediately adjacent to the person's nam
 ## Tester identification
 Display a unique four-digit tester ID (preserve leading zeros) followed immediately by the tester's email address in authorized tester account and developer participant views. Keep the compact message icon adjacent. Email visibility is limited to the tester, developers managing that tester's campaign, and authorized administrators; do not expose it on public profiles or unrelated campaign listings. This supersedes earlier email non-disclosure language for these specific authorized views only. Use a separate immutable internal identifier for database relationships; never use the four-digit display ID as authentication. Assign tester display IDs sequentially starting at 1010, then 1011, 1012, and so on through 9999. This provides 8,990 distinct IDs. Allocate atomically to prevent duplicates; do not silently reuse IDs or extend the format if capacity is reached.
 
-## Tester rewards and public portfolio
-Add reward points and history, leaderboard, rewards/raffles, special campaign offers and optional shareable public professional profile per tester-rewards-and-public-profile.md. No referral rewards.
+## Tester public portfolio
+Support optional shareable tester profiles as described in tester-public-profile.md.
 
-## Leaderboard and Docs navigation
-Provide Weekly, Monthly and All Time leaderboard views as specified in tester-rewards-and-public-profile.md. Add a dedicated Docs section to tester navigation, containing platform guides, campaign participation rules, testing and evidence instructions, crash reporting, survey ratings, points/rewards, payment timelines, messaging/support, public profile guidance, privacy and terms. Docs are searchable, organized by topic, read-only for testers, and display current versions. Keep campaign-specific private instructions accessible only to authorized participants. Future employment opportunities may be presented separately if approved; do not imply employment is currently offered.
+## Docs navigation
+Add a dedicated Docs section to tester navigation, containing platform guides, campaign participation rules, testing and evidence instructions, crash reporting, survey ratings, payment timelines, messaging/support, public profile guidance, privacy and terms. Docs are searchable, organized by topic, read-only for testers, and display current versions. Keep campaign-specific private instructions accessible only to authorized participants. Future employment opportunities may be presented separately if approved; do not imply employment is currently offered.
 
-## Leaderboard placement
-Leaderboard is accessible only through a dedicated tester navigation menu item. Do not display leaderboard rankings, position, previews, widgets or shortcuts on the tester overview/dashboard or other screens. Weekly, Monthly and All Time tabs and numerical tester IDs remain unchanged within the dedicated leaderboard page. Reward point totals may remain on the dashboard. This supersedes previous dashboard leaderboard placement instructions.
-
-## Reward total visibility
-A tester's personal reward point totals (available balance and lifetime total) are displayed only on their own tester dashboard. Remove personal totals from public profiles, other user-facing screens and developer views. Keep the dedicated leaderboard accessible only from the menu; period-specific ranking scores are leaderboard statistics, not personal reward balance widgets. Retain the internal ledger and authorized administrative access for auditing. This supersedes any earlier public-profile lifetime-points display proposal.

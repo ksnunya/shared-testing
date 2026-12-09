@@ -189,25 +189,6 @@ async function showDocs(administrator) {
   }
 }
 
-async function showLeaderboard() {
-  actions.replaceChildren();
-  button('Back', actions, load);
-  element('h2', 'Leaderboard', actions);
-  const results = element('ol', '', actions);
-  async function show(period) {
-    const rows = await request('leaderboard', { period });
-    results.replaceChildren();
-    for (const row of rows) element('li', `${row.tester_id} · ${row.points} points`, results);
-    if (!rows.length) element('li', 'No opted-in scores for this period.', results);
-  }
-  for (const [period, label] of [['week', 'Weekly'], ['month', 'Monthly'], ['all', 'All Time']]) {
-    button(label, actions, () => show(period));
-  }
-  button('Opt in', actions, async () => { await request('leaderboard-consent', { optIn: true }); await show('week'); });
-  button('Opt out', actions, async () => { await request('leaderboard-consent', { optIn: false }); await show('week'); });
-  await show('week');
-}
-
 function crashForm(assignments) {
   const active = [...new Map(assignments.filter(row => row.state === 'active').map(row => [row.id, row])).values()];
   if (!active.length) return;
@@ -238,8 +219,8 @@ async function load() {
   const navigation = element('nav', '', actions);
   navigation.setAttribute('aria-label', 'Staging workspace navigation');
   button('Docs', navigation, () => showDocs(account.role === 'administrator'));
-  if (account.role === 'tester') button('Leaderboard', navigation, showLeaderboard);
   const campaigns = await request('campaigns');
+  if (account.role === 'tester') element('p', 'You can have more than 3 active campaigns at once. You can join up to 3 new campaigns in any rolling 7-day period.', actions);
   const campaignSection = catalogue('Campaigns', actions, campaigns, 'Campaign ID');
   for (const campaign of campaigns) {
     if (account.role === 'developer' && campaign.state === 'draft') {
