@@ -33,10 +33,10 @@ test('checkout uses the compensation budget and rounds the platform fee in cents
 test('an initiated payment still has no settlement timestamp', () => {
   const completed = new Date('2026-12-01T12:00:00Z');
   const reviewed = new Date(completed.getTime() + HOUR);
-  const due = new Date(completed.getTime() + 144 * HOUR);
+  const due = new Date('2026-12-10T06:00:00Z');
   const now = new Date(due.getTime() + 1);
   const pending = paymentTimeline(completed, reviewed, null, null, now);
-  assert.equal(pending.reviewDue.toISOString(), '2026-12-04T12:00:00.000Z');
+  assert.equal(pending.reviewDue.toISOString(), '2026-12-08T06:00:00.000Z');
   assert.deepEqual(pending.initiationDue, due);
   assert.equal(pending.initiationOverdue, true);
   const initiated = paymentTimeline(completed, reviewed, due, null, now);

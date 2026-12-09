@@ -1,0 +1,105 @@
+/* Shared Testing light contrast palette. Layout and sizing remain in each page. */
+:root {
+  color-scheme: light;
+  --st-background: #F8FAFC;
+  --st-surface: #FFFFFF;
+  --st-text: #1E293B;
+  --st-active: #DBEAFE;
+  --st-active-text: #1D4ED8;
+  --st-secondary: #475569;
+  --st-border: #CBD5E1;
+  --st-pending-bg: #FEF3C7;
+  --st-pending-text: #78350F;
+  --st-paid-bg: #DCFCE7;
+  --st-paid-text: #14532D;
+  --st-disputed-bg: #FEE2E2;
+  --st-disputed-text: #991B1B;
+  --bg: var(--st-background);
+  --panel: var(--st-surface);
+  --text: var(--st-text);
+  --ink: var(--st-text);
+  --accent: var(--st-active-text);
+  --teal: var(--st-active-text);
+  --muted: var(--st-secondary);
+  --line: var(--st-border);
+  --warn: var(--st-pending-text);
+  --danger: var(--st-disputed-text);
+}
+
+body {
+  background: var(--st-background) !important;
+  color: var(--st-text) !important;
+}
+
+body :is(header, main, footer, article) {
+  background-color: var(--st-background) !important;
+  color: var(--st-text) !important;
+  border-color: var(--st-border) !important;
+}
+
+body :is(nav, [role="menu"], .menu, .dropdown, .panel, .card, .post, .campaign, .hero,
+  .community-hero, .campaign-top, .st-flow, .st-flow-scroll, .st-details, .st-chat, dialog,
+  .achievement-record, .app-summary, .survey-editable, .survey-locked, fieldset, .earning-row,
+  .earning-tile, .rating-record) {
+  background: var(--st-surface) !important;
+  color: var(--st-text) !important;
+  border-color: var(--st-border) !important;
+}
+
+body :is(a, .cellLink) { color: var(--st-active-text) !important; }
+body :is(small, .muted, .eyebrow, .community-kicker, .number, .metric, .st-node small,
+  .st-presence-note, .survey-section-note) { color: var(--st-secondary) !important; }
+body :is(h1, h2, h3, h4, .st-node strong, .earning-row:hover strong) {
+  color: var(--st-text) !important;
+}
+
+body :is(button, input, select, textarea, option, optgroup, [role="option"], [role="menuitem"]) {
+  background: var(--st-surface) !important;
+  color: var(--st-text) !important;
+  border-color: var(--st-border) !important;
+}
+body :is(button, [role="option"], [role="menuitem"]):hover:not(:disabled),
+body nav a:hover {
+  background: var(--st-background) !important;
+  color: var(--st-active-text) !important;
+}
+body :is(button.primary, button.active, [aria-current="page"], [aria-pressed="true"],
+  [aria-selected="true"], option:checked) {
+  background: var(--st-active) !important;
+  color: var(--st-active-text) !important;
+}
+body nav :is(a, button, [role="menuitem"]):not([aria-current="page"], [aria-pressed="true"], .active):not(:hover) {
+  color: var(--st-text) !important;
+}
+body :is(input, textarea)::placeholder { color: var(--st-secondary) !important; opacity: 1; }
+body :is(button, input, select, textarea):disabled { color: var(--st-secondary) !important; opacity: 1 !important; }
+body :is(a, button, input, select, textarea, summary):focus-visible {
+  outline: 2px solid var(--st-active-text);
+  outline-offset: 2px;
+}
+body input:is([type="checkbox"], [type="radio"]) { accent-color: var(--st-active-text); }
+
+body :is(.notice, .st-node, .st-mark, .st-msg-count, .tag, .schedule-accent) {
+  background: var(--st-active) !important;
+  color: var(--st-active-text) !important;
+  border-color: var(--st-border) !important;
+}
+body :is(.warn, .status-pending, .deadline-accent, .referral-current) {
+  background: var(--st-pending-bg) !important;
+  color: var(--st-pending-text) !important;
+}
+body :is(.success, .status-paid, .st-presence.online, .referral-complete) {
+  background: var(--st-paid-bg) !important;
+  color: var(--st-paid-text) !important;
+}
+body :is(.danger, .dangertext, .account-delete, .status-disputed) {
+  background: var(--st-disputed-bg) !important;
+  color: var(--st-disputed-text) !important;
+}
+body :is(.st-presence.offline, .st-presence.hidden-status, .referral-waiting) {
+  background: var(--st-background) !important;
+  color: var(--st-secondary) !important;
+}
+body :is(.referral-complete, .referral-current, .referral-waiting) :is(strong, .referral-step-status) {
+  color: inherit !important;
+}

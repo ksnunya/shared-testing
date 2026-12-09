@@ -19,6 +19,7 @@ const publicFiles = new Set([
   'index.html', 'developers.html', 'testers.html', 'privacy-policy.html',
   'developer-demo.html', 'tester-demo.html', 'staging.html', 'staging.js',
 ]);
+publicFiles.add('accessibility.css');
 let loginAttempts = 0;
 let windowEnds = 0;
 
@@ -94,7 +95,8 @@ const server = createServer(async (request, response) => {
     if (request.method === 'GET' && publicFiles.has(file)) {
       const content = await readFile(new URL(file, import.meta.url));
       response.writeHead(200, {
-        'content-type': file.endsWith('.js') ? 'text/javascript; charset=utf-8' : 'text/html; charset=utf-8',
+        'content-type': file.endsWith('.css') ? 'text/css; charset=utf-8'
+          : file.endsWith('.js') ? 'text/javascript; charset=utf-8' : 'text/html; charset=utf-8',
       });
       return response.end(content);
     }

@@ -18,7 +18,7 @@ Open `http://localhost:3000/staging.html` and use `tester@example.test`, `develo
 
 ## Render staging
 
-Staging allows three new campaign joins in any rolling seven-day (168-hour) period. Testers may have more than three active campaigns at once. A join exactly 168 hours old has expired. Withdrawals and removals retain their join event. Retrying an existing active enrollment does not create a join. Campaign capacity and submission deadlines still apply.
+Testers rated below 4.0 can join up to 3 new campaigns per official week. Testers rated 4.0 or higher qualify for additional joins. There is no limit on simultaneous active campaigns. The official week runs Sunday through Saturday in America/Chicago time. Tester submissions close at midnight ending Saturday, and developer reviews close at midnight ending Monday. Corrections, disputes, and administrative reconciliation occur Sunday through Wednesday. Payment processing closes at midnight ending Wednesday. Thursday is the scheduled payday. Undisputed payments proceed independently. Dates and deadlines display in the selected time zone. Withdrawals and removals retain their join event. Retrying an existing active enrollment does not create a join. Campaign capacity and submission deadlines still apply.
 
 `render.yaml` defines a separate free web service and a free, internally accessible PostgreSQL database. Supply synthetic passwords through Render environment variables. The server checks `/health` against PostgreSQL after migrations run. The existing static preview is external to this Blueprint. Free PostgreSQL instances have a limited lifetime.
 

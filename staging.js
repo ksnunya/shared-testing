@@ -220,7 +220,47 @@ async function load() {
   navigation.setAttribute('aria-label', 'Staging workspace navigation');
   button('Docs', navigation, () => showDocs(account.role === 'administrator'));
   const campaigns = await request('campaigns');
-  if (account.role === 'tester') element('p', 'You can have more than 3 active campaigns at once. You can join up to 3 new campaigns in any rolling 7-day period.', actions);
+  if (account.role === 'tester') element('p', 'Testers rated below 4.0 can join 3 new campaigns per official week. A rating of 4.0 or higher qualifies for additional joins. There is no simultaneous activity limit.', actions);
+  const schedule = element('section', '', actions);
+  schedule.className = 'schedule-accent';
+  element('h2', 'Official weekly schedule', schedule);
+  const format = new Intl.DateTimeFormat(undefined, { dateStyle: 'full', timeStyle: 'short', timeZone: account.timeZone });
+  for (const [key, label] of [['submissionsClose', 'Tester submissions close'], ['developerReviewClose', 'Developer reviews close'],
+    ['paymentProcessingClose', 'Payment processing closes'], ['scheduledPayday', 'Thursday payday']]) {
+    const date = new Date(account.officialWeek[key]);
+    const hours = Math.max(0, Math.ceil((date - Date.now()) / 3_600_000));
+    const line = element('p', `${label} · ${format.format(date)} · ${account.timeZone} · ${hours} hours remaining`, schedule);
+    if (key !== 'scheduledPayday') line.className = 'deadline-accent';
+  }
+  element('p', 'Corrections, disputes, and reconciliation are scheduled Sunday through Wednesday Central Time. Undisputed payments proceed independently.', schedule);
+  button('Payments', navigation, async () => {
+    const records = await request('payments');
+    actions.replaceChildren();
+    button('Back', actions, load);
+    element('h2', 'Payment timelines', actions);
+    if (!records.length) element('p', 'No payment records yet.', actions);
+    for (const record of records) {
+      const section = element('section', '', actions);
+      element('h3', record.title, section);
+      const state = element('p', record.state, section);
+      state.className = record.state === 'paid' ? 'status-paid'
+        : record.state === 'disputed' ? 'status-disputed' : 'status-pending';
+      for (const [key, label] of [['completedAt', 'Completed'], ['reviewDue', 'Developer review closes'],
+        ['initiationDue', 'Payment processing closes'], ['scheduledPayday', 'Scheduled payday'],
+        ['settledAt', 'Confirmed receipt']]) {
+        element('p', `${label} · ${record[key] ? format.format(new Date(record[key])) : 'Awaiting confirmation'}`, section);
+      }
+    }
+  });
+  const settings = element('section', '', actions);
+  element('h2', 'Settings', settings);
+  const timeZone = element('input', '', element('label', 'Display time zone (IANA name)', settings));
+  timeZone.value = account.timeZone;
+  button('Save time zone', settings, async () => {
+    await request('account/time-zone', { timeZone: timeZone.value });
+    await load();
+    status.textContent = 'Time zone saved.';
+  });
   const campaignSection = catalogue('Campaigns', actions, campaigns, 'Campaign ID');
   for (const campaign of campaigns) {
     if (account.role === 'developer' && campaign.state === 'draft') {
