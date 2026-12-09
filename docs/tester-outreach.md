@@ -9,7 +9,7 @@ Shared Testing is designed for people interested in meaningful software testing,
 Interested in software testing? Shared Testing is building a community where you can complete structured paid testing campaigns, provide honest feedback and build a professional testing profile. No prior QA experience required for standard campaigns at launch. You do not need to discover a bug to qualify for compensation for properly completed work. See the campaign terms and compensation before joining. Registration is not open yet. Preview the platform at https://shared-testing-preview.onrender.com/testers.html .
 
 ## Outreach guardrails
-Do not promise steady work, guaranteed earnings, immediate acceptance or payment irrespective of completion. Distinguish the 72-hour developer review window and subsequent 72-hour payment initiation target from bank settlement. Do not claim competitors universally pay only for bugs. Future employment opportunities are not current openings. No paid public reviews. Replace prelaunch wording only after actual launch approval.
+Do not promise steady work, guaranteed earnings, immediate acceptance or payment irrespective of completion. Distinguish the Monday review cutoff, Wednesday processing cutoff, and scheduled Thursday payday from bank settlement. Do not claim competitors universally pay only for bugs. Future employment opportunities are not current openings. No paid public reviews. Replace prelaunch wording only after actual launch approval.
 
 ## Future launch promotion
 Temporary $5 qualifying referral bonus plus a match of eligible campaign earnings during the referred tester’s own first 30 days, subject to finalized funded terms. Do not advertise as active until enabled.
