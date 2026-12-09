@@ -1,3 +1,6 @@
+import { googleQuestions, starterQuestions } from './survey-template.mjs';
+
+const usd = new Intl.NumberFormat('en-US', { style: 'currency', currency: 'USD' });
 const signin = document.querySelector('#signin');
 const workspace = document.querySelector('#workspace');
 const status = document.querySelector('#status');
@@ -47,6 +50,7 @@ function button(label, parent, action) {
     status.textContent = '';
     try { await action(); } catch (error) { report(error); } finally { node.disabled = false; }
   });
+  return node;
 }
 
 function inputs(parent, fields, onSubmit) {
@@ -127,10 +131,14 @@ function surveyBuilder(campaigns, categories) {
   const section = element('section', '', actions);
   element('h2', 'Survey Builder', section);
   const campaign = selectField(section, 'Campaign', drafts.map(draft => [draft.id, draft.title]));
+  const survey = selectField(section, 'Draft survey', [['', 'New survey']]);
   const title = element('input', '', element('label', 'Survey title', section));
   const questions = element('div', '', section);
+  const locked = element('fieldset', '', section);
+  let saved = [];
   const readers = [];
-  function addQuestion() {
+  function addQuestion(initial, removable) {
+    if (readers.length >= 7) return;
     const group = element('fieldset', '', questions);
     element('legend', `Question ${readers.length + 1}`, group);
     const category = selectField(group, 'Assessment category', categories.map(value => [value, value]));
@@ -142,20 +150,262 @@ function surveyBuilder(campaigns, categories) {
     const evidence = selectField(group, 'Screenshot evidence', evidenceModes.map(value => [value, value]));
     const choiceLabel = element('label', 'Choices, one per line', group);
     const choices = element('textarea', '', choiceLabel);
-    choiceLabel.hidden = true;
+    category.value = initial.category ?? categories[0];
+    prompt.value = initial.prompt ?? '';
+    prompt.maxLength = 500;
+    type.value = initial.type ?? 'text';
+    required.value = initial.required === false ? 'no' : 'yes';
+    evidence.value = initial.evidence ?? 'optional';
+    choices.value = (initial.choices ?? []).join('\n');
+    choiceLabel.hidden = !type.value.endsWith('choice');
     type.addEventListener('change', () => { choiceLabel.hidden = !type.value.endsWith('choice'); });
-    readers.push(() => ({ category: category.value, prompt: prompt.value, type: type.value,
+    const read = () => ({ category: category.value, prompt: prompt.value, type: type.value,
       required: required.value === 'yes', evidence: evidence.value,
       choices: choices.value.split('\n').map(value => value.trim()).filter(Boolean),
-    }));
+    });
+    readers.push(read);
+    if (removable) button('Remove question', group, () => {
+      readers.splice(readers.indexOf(read), 1);
+      group.remove();
+      Array.from(questions.children).forEach((field, i) => {
+        field.querySelector('legend').textContent = `Question ${i + 1}`;
+      });
+      add.hidden = false;
+    });
   }
-  addQuestion();
-  button('Add Question', section, addQuestion);
+  function showDraft() {
+    const current = saved.find(item => item.id === survey.value);
+    title.value = current?.title ?? '';
+    readers.length = 0;
+    questions.replaceChildren();
+    const editable = current?.questions.filter(question => !question.locked) ?? [];
+    for (let i = 0; i < Math.min(7, Math.max(5, editable.length)); i++) {
+      addQuestion(editable[i] ?? starterQuestions[i], i >= 5);
+    }
+    add.hidden = readers.length >= 7;
+    locked.replaceChildren();
+    locked.hidden = !drafts.find(item => item.id === campaign.value)?.google_play_closed_test;
+    if (!locked.hidden) {
+      element('legend', 'Google Play requirements · Locked', locked);
+      googleQuestions.forEach(question => element('p', question.prompt, locked));
+    }
+  }
+  async function loadDrafts() {
+    const selected = campaign.value;
+    const result = await request('surveys?' + new URLSearchParams({ campaignId: selected }));
+    if (campaign.value !== selected) return;
+    saved = result;
+    survey.replaceChildren(new Option('New survey', ''));
+    saved.forEach(item => survey.add(new Option(item.title, item.id)));
+    showDraft();
+  }
+  const add = button('Add Question', section, () => {
+    addQuestion({}, true);
+    add.hidden = readers.length >= 7;
+  });
+  campaign.addEventListener('change', () => loadDrafts().catch(report));
+  survey.addEventListener('change', showDraft);
+  showDraft();
+  loadDrafts().catch(report);
   button('Save Survey', section, async () => {
-    await request('surveys', { campaignId: campaign.value, title: title.value, questions: readers.map(read => read()) });
-    await load();
+    const item = await request('surveys', { campaignId: campaign.value, surveyId: survey.value,
+      title: title.value, questions: readers.map(read => read()) });
+    await loadDrafts();
+    survey.value = item.id;
+    showDraft();
     status.textContent = 'Survey draft saved.';
   });
+}
+
+function downloadEvidence(id, parent) {
+  button('Get evidence link', parent, async () => {
+    const { url } = await request('media/download', { id });
+    const link = element('a', 'Open evidence (expires in 60 seconds)', parent);
+    link.href = url;
+    link.target = '_blank';
+    link.rel = 'noopener noreferrer';
+  });
+}
+
+async function applicationHealth() {
+  actions.replaceChildren();
+  button('Back', actions, load);
+  element('h2', 'Application Health & Error Reports', actions);
+  const severity = selectField(actions, 'Severity', [['', 'All severities'], ['critical', 'Critical'],
+    ['error', 'Error'], ['warning', 'Warning']]);
+  const search = element('input', '', element('label', 'Search errors', actions));
+  search.maxLength = 150;
+  const rows = element('section', '', actions);
+  async function refresh() {
+    const reports = await request('application-health?' + new URLSearchParams({ severity: severity.value, search: search.value }));
+    rows.replaceChildren();
+    if (!reports.length) element('p', 'No matching reports.', rows);
+    for (const record of reports) {
+      const panel = element('section', '', rows);
+      element('h3', `${record.severity} · ${record.workflow} · ${record.detail}`, panel);
+      element('p', `${record.id} · ${record.status} · ${record.occurrences} occurrences`, panel);
+      element('p', `${record.page} · ${record.actor_role} · ${record.browser} · ${record.operating_system} · ${record.version}`, panel);
+      element('p', `First seen ${new Date(record.first_seen).toLocaleString()} · Last seen ${new Date(record.last_seen).toLocaleString()}`, panel);
+      const statusField = selectField(panel, 'Resolution status', ['open', 'investigating', 'resolved'].map(value => [value, value]));
+      statusField.value = record.status;
+      inputs(panel, [['reason', 'Resolution note']], async data => {
+        await request('application-health', { ...data, id: record.id, status: statusField.value });
+        await refresh();
+      });
+    }
+  }
+  button('Search', actions, refresh);
+  severity.addEventListener('change', () => refresh().catch(report));
+  await refresh();
+}
+
+function surveyArchive(role, campaigns) {
+  actions.replaceChildren();
+  button('Back', actions, load);
+  element('h2', role === 'tester' ? 'My survey history' : 'Submitted surveys', actions);
+  const search = element('input', '', element('label', 'Search submitted surveys', actions));
+  search.maxLength = 150;
+  const campaign = selectField(actions, 'Campaign', [['', 'All campaigns'], ...campaigns.map(row => [row.id, row.title])]);
+  let flagged;
+  if (role === 'administrator') {
+    flagged = element('input', '', element('label', 'Flagged responses only', actions));
+    flagged.type = 'checkbox';
+  }
+  const results = element('section', '', actions);
+  async function show(offset = 0) {
+    const query = new URLSearchParams({ search: search.value, campaignId: campaign.value,
+      flagged: Boolean(flagged?.checked), offset });
+    const rows = await request('survey-records?' + query);
+    for (const row of rows) {
+      if (!Array.from(campaign.options).some(option => option.value === row.campaign_id)) {
+        campaign.add(new Option(row.campaign, row.campaign_id));
+      }
+    }
+    results.replaceChildren();
+    if (!rows.length) element('p', 'No submitted surveys found.', results);
+    for (const row of rows.slice(0, 50)) {
+      const item = element('section', '', results);
+      element('h3', row.title, item);
+      element('p', `${row.application} · ${row.campaign} · ${new Date(row.submitted_at).toLocaleString()}`, item);
+      const details = element('div', '', item);
+      button('View response', item, async () => {
+        const record = await request('survey-record?' + new URLSearchParams({
+          enrollmentId: row.enrollment_id, surveyId: row.survey_version,
+        }));
+        details.replaceChildren();
+        const display = answer => answer == null ? 'Unanswered'
+          : typeof answer === 'boolean' ? (answer ? 'Yes' : 'No') : String(answer);
+        record.questions.forEach((question, index) => {
+          const field = element('section', '', details);
+          element('h4', question.prompt, field);
+          element('p', display(record.answers[index]), field);
+          const inaccessible = record.supporting_answers.inaccessible?.[index];
+          if (inaccessible) element('p', inaccessible, field);
+          if (question.id === 'google-continuity' && record.supporting_answers.interruption) {
+            element('p', record.supporting_answers.interruption, field);
+          }
+          record.evidence.filter(media => media.question_index === index).forEach(media => downloadEvidence(media.id, field));
+          record.corrections.filter(entry => entry.question_index === index).forEach(entry => {
+            element('p', `Correction · ${display(entry.answer)} · ${entry.reason} · ${new Date(entry.created_at).toLocaleString()}`, field);
+          });
+          if (role === 'administrator' && !question.locked && question.type === 'text') {
+            const correction = element('details', '', field);
+            element('summary', 'Record a correction', correction);
+            inputs(correction, [['answer', 'Corrected answer'], ['reason', 'Reason']], async data => {
+              await request('survey-correction', { ...data, enrollmentId: row.enrollment_id,
+                surveyId: row.survey_version, questionIndex: index });
+              await show(offset);
+              status.textContent = 'Correction recorded.';
+            });
+          }
+        });
+        if (record.screening_flags?.length) element('p', record.screening_flags.join(' · '), details);
+        if (record.developer_rating) {
+          element('h4', 'Developer rating', details);
+          for (const [criterion, score] of Object.entries(record.developer_rating)) {
+            element('p', `${criterion} · ${score} / 5`, details);
+          }
+        }
+        if (record.review) {
+          element('h4', 'Review history', details);
+          element('p', `Original score ${record.review.score} · ${new Date(record.review.created_at).toLocaleString()}`, details);
+          record.review.revisions.forEach(revision => element('p',
+            `${revision.score ?? 'Rating removed'} · ${revision.reason} · ${new Date(revision.created_at).toLocaleString()}`, details));
+        }
+      });
+    }
+    if (offset) button('Previous', results, () => show(offset - 50));
+    if (rows.length > 50) button('Next', results, () => show(offset + 50));
+  }
+  button('Search', actions, () => show());
+  search.addEventListener('keydown', event => {
+    if (event.key === 'Enter') show().catch(report);
+  });
+  return show();
+}
+
+async function paymentExceptions() {
+  actions.replaceChildren();
+  button('Back', actions, load);
+  element('h2', 'Payment Exceptions and Reconciliation', actions);
+  const search = element('input', '', element('label', 'Search payment exceptions', actions));
+  search.maxLength = 150;
+  const filter = selectField(actions, 'Status', [['', 'All statuses'], ['open', 'Open'],
+    ['investigating', 'Investigating'], ['resolved', 'Resolved']]);
+  const results = element('section', '', actions);
+  async function refresh() {
+    const exceptions = await request('payment-exceptions?' + new URLSearchParams({ search: search.value, status: filter.value }));
+    results.replaceChildren();
+    if (!exceptions.length) element('p', 'No matching payment exceptions.', results);
+    for (const item of exceptions) {
+      const panel = element('section', '', results);
+      element('h3', `${item.critical ? 'Critical · ' : ''}${item.kind} · ${item.status}`, panel);
+      element('p', item.reason, panel);
+      if (item.campaign) element('p', item.campaign, panel);
+      const timeline = element('div', '', panel);
+      button('View transaction timeline', panel, async () => {
+        const detail = await request('payment-exception?' + new URLSearchParams({ id: item.id }));
+        timeline.replaceChildren();
+        const entries = [
+          ['Testing completed', detail.completed_at], ['Review approved', detail.approved_at],
+          ['Payment initiated', detail.initiated_at], ['Settlement recorded', detail.settled_at],
+          ['Exception detected', detail.created_at],
+          ...detail.history.map(event => [event.action, event.created_at, event.details.reason ?? event.details.outcome]),
+          ...detail.stripe_events.map(event => [event.type, event.at, event.outcome]),
+          ...detail.checkouts.flatMap(checkout => [
+            ['Sandbox Checkout created', checkout.created_at, usd.format(Number(checkout.amount_cents) / 100)],
+            ['Sandbox Checkout outcome', checkout.outcome_at, checkout.outcome],
+            ['Sandbox Checkout confirmed', checkout.reconciled_at],
+          ]),
+        ].filter(([, date]) => date).sort((a, b) => new Date(a[1]) - new Date(b[1]));
+        entries.forEach(([label, date, note]) => element('p',
+          [new Date(date).toLocaleString(), label, note].filter(Boolean).join(' · '), timeline));
+      });
+      if (['missing-stripe-confirmation', 'stripe-incorrect-amount', 'stripe-failed', 'stripe-expired'].includes(item.kind)) {
+        button('Check Stripe sandbox status', panel, async () => {
+          const result = await request('payment-exception/recheck', { id: item.id });
+          status.textContent = `Stripe sandbox checkout status · ${result.outcome}`;
+        });
+      }
+      const decision = selectField(panel, 'Case status', ['open', 'investigating', 'resolved'].map(value => [value, value]));
+      decision.value = item.status;
+      inputs(panel, [['reason', 'Investigation or resolution note']], async data => {
+        await request('payment-exception', { ...data, id: item.id, status: decision.value });
+        await refresh();
+      });
+      if (item.status !== 'resolved' && ['checkout-create-failed', 'stripe-expired'].includes(item.kind)) {
+        const retry = element('details', '', panel);
+        element('summary', 'Retry sandbox checkout', retry);
+        inputs(retry, [['reason', 'Retry reason']], async data => {
+          await request('payment-exception/retry', { ...data, id: item.id });
+          status.textContent = 'Sandbox checkout is available to the campaign owner.';
+        });
+      }
+    }
+  }
+  button('Search', actions, refresh);
+  filter.addEventListener('change', () => refresh().catch(report));
+  await refresh();
 }
 
 async function showDocs(administrator) {
@@ -219,7 +469,28 @@ async function load() {
   const navigation = element('nav', '', actions);
   navigation.setAttribute('aria-label', 'Staging workspace navigation');
   button('Docs', navigation, () => showDocs(account.role === 'administrator'));
+  if (account.role === 'administrator') {
+    button('Application Health & Error Reports', navigation, applicationHealth);
+    button('Payment Exceptions and Reconciliation', navigation, paymentExceptions);
+  }
+  button('Notifications', navigation, async () => {
+    const notifications = await request('notifications');
+    actions.replaceChildren();
+    button('Back', actions, load);
+    element('h2', 'Notifications', actions);
+    if (!notifications.length) element('p', 'No notifications.', actions);
+    for (const item of notifications) {
+      const entry = element('section', '', actions);
+      element('p', `${item.subject} · ${new Date(item.created_at).toLocaleString()}`, entry);
+      if (!item.read_at) button('Mark as read', entry, async () => {
+        await request('notifications', { id: item.id });
+        entry.querySelector('button').remove();
+      });
+    }
+  });
   const campaigns = await request('campaigns');
+  button(account.role === 'tester' ? 'My survey history' : 'Submitted surveys', navigation,
+    () => surveyArchive(account.role, account.role === 'tester' ? [] : campaigns));
   if (account.role === 'tester') element('p', 'Testers rated below 4.0 can join 3 new campaigns per official week. A rating of 4.0 or higher qualifies for additional joins. There is no simultaneous activity limit.', actions);
   const schedule = element('section', '', actions);
   schedule.className = 'schedule-accent';
@@ -304,6 +575,8 @@ async function load() {
     });
     const builder = element('section', '', actions);
     element('h2', 'Create campaign draft', builder);
+    const closedTest = element('input', '', element('label', 'Google Play closed testing for production access', builder));
+    closedTest.type = 'checkbox';
     inputs(builder, [['applicationId', 'Application ID'], ['title', 'Campaign title'], ['platform', 'Platform'],
       ['buildVersion', 'Build version'], ['appAccess', 'Application access instructions', 'textarea'],
       ['deviceRequirements', 'Device and OS requirements'], ['instructions', 'Testing instructions', 'textarea'],
@@ -312,6 +585,7 @@ async function load() {
     async data => {
       for (const key of ['minutes', 'capacity', 'compensationCents']) data[key] = Number(data[key]);
       data.deadline = new Date(data.deadline).toISOString();
+      data.googlePlayClosedTest = closedTest.checked;
       await request('campaigns', data);
       await load();
       status.textContent = 'Campaign draft saved. Funding authorization is disabled.';
@@ -335,12 +609,23 @@ async function load() {
 
 function openSurvey(row) {
   actions.replaceChildren();
-  button('Back', actions, load);
+  let timer;
+  let saving = Promise.resolve();
+  let changed = false;
+  let submitting = false;
+  button('Back', actions, async () => {
+    clearTimeout(timer);
+    if (changed) await send(false);
+    else await saving;
+    await load();
+  });
   element('h2', row.survey_title, actions);
   element('p', row.testing_instructions, actions);
   element('p', row.app_access, actions);
+  const inaccessibleFields = {};
+  let interruption;
   const fields = row.questions.map((question, index) => {
-    const label = element('label', question.prompt, actions);
+    const label = element('label', question.prompt + (question.required ? ' (required)' : ''), actions);
     const select = ['yes/no', 'single choice', 'multiple choice', 'rating'].includes(question.type);
     const field = element(select ? 'select' : 'textarea', '', label);
     if (select) {
@@ -354,18 +639,43 @@ function openSurvey(row) {
         option.selected = field.multiple ? previous?.includes(value) :
           (question.type === 'yes/no' ? (previous == null ? '' : previous ? 'Yes' : 'No') : String(previous ?? '')) === value;
       }
-    } else field.value = row.answers?.[index] ?? '';
-    if (question.evidence !== 'not requested') {
-      const evidence = element('label', 'Attach evidence (screenshot)', actions);
+    } else {
+      field.value = row.answers?.[index] ?? '';
+      field.maxLength = 4000;
+    }
+    if (question.id === 'google-continuity') {
+      const explanation = element('label', 'Explain any interruption (required when answering No)', actions);
+      interruption = element('textarea', '', explanation);
+      interruption.maxLength = 1000;
+      interruption.value = row.supporting_answers?.interruption ?? '';
+      explanation.hidden = field.value !== 'No';
+      field.addEventListener('change', () => { explanation.hidden = field.value !== 'No'; });
+    }
+    let problem;
+    if (!question.locked) {
+      problem = element('details', '', actions);
+      element('summary', 'Question inaccessible because of an application problem', problem);
+      const reason = element('textarea', '', element('label', 'Describe the problem and attach evidence', problem));
+      reason.maxLength = 1000;
+      reason.value = row.supporting_answers?.inaccessible?.[index] ?? '';
+      problem.open = Boolean(reason.value);
+      inaccessibleFields[index] = reason;
+    }
+    if (question.evidence !== 'not requested' || problem) {
+      const evidenceParent = question.evidence === 'not requested' ? problem : actions;
+      const evidence = element('label', question.evidence === 'required' ? 'Attach required screenshot' : 'Attach evidence', evidenceParent);
       const file = element('input', '', evidence);
       file.type = 'file';
       file.accept = 'image/png,image/jpeg,image/webp,video/mp4';
       button('Upload evidence', evidence, async () => {
-        await upload(file.files[0], {
+        const result = await upload(file.files[0], {
           kind: 'survey', enrollmentId: row.id, surveyId: row.survey_id, questionIndex: index,
+          inaccessible: question.evidence === 'not requested',
         });
         status.textContent = 'Evidence saved.';
+        downloadEvidence(result.id, evidenceParent);
       });
+      row.evidence?.filter(media => media.question_index === index).forEach(media => downloadEvidence(media.id, evidenceParent));
     }
     return () => {
       if (field.multiple) return Array.from(field.selectedOptions, option => option.value);
@@ -382,20 +692,64 @@ function openSurvey(row) {
       const field = element('select', '', label);
       element('option', '', field);
       for (let score = 1; score <= 5; score++) element('option', String(score), field);
+      field.value = row.draft_developer_rating?.[key] ?? '';
       ratingFields[key] = field;
     }
   }
-  async function send(submit) {
-    const data = { enrollmentId: row.id, surveyId: row.survey_id, answers: fields.map(read => read()), submit };
-    if (submit && row.developerCriteria) data.developerRating = Object.fromEntries(
-      Object.entries(ratingFields).map(([key, field]) => [key, Number(field.value)]),
+  const website = element('input', '', actions);
+  website.hidden = true;
+  website.tabIndex = -1;
+  website.autocomplete = 'off';
+  website.name = 'contactWebsite';
+  function snapshot(submit) {
+    const data = { enrollmentId: row.id, surveyId: row.survey_id, answers: fields.map(read => read()), submit,
+      interruption: interruption?.closest('label').hidden ? undefined : interruption?.value,
+      inaccessible: Object.fromEntries(Object.entries(inaccessibleFields)
+        .filter(([, field]) => field.value).map(([index, field]) => [index, field.value])),
+      contactWebsite: website.value };
+    if (row.developerCriteria) data.developerRating = Object.fromEntries(
+      Object.entries(ratingFields).map(([key, field]) => [key, field.value ? Number(field.value) : null]),
     );
-    await request('survey-response', data);
-    status.textContent = submit ? 'Survey submitted.' : 'Draft saved.';
-    if (submit) await load();
+    return data;
   }
-  button('Save draft', actions, () => send(false));
-  button('Submit survey', actions, () => send(true));
+  function send(submit) {
+    const data = snapshot(submit);
+    changed = false;
+    const job = saving.catch(() => {}).then(async () => {
+      try {
+        if (submit) await request('survey-response', { ...data, submit: false });
+        await request('survey-response', data);
+        status.textContent = submit ? 'Survey submitted.' : 'Draft saved.';
+        if (submit) await load();
+      } catch (error) {
+        changed = true;
+        throw error;
+      }
+    });
+    saving = job;
+    return job;
+  }
+  for (const field of actions.querySelectorAll('textarea, select')) {
+    field.addEventListener('input', () => {
+      changed = true;
+      clearTimeout(timer);
+      if (!submitting) timer = setTimeout(() => send(false).catch(report), 1000);
+    });
+  }
+  button('Save draft', actions, () => {
+    clearTimeout(timer);
+    if (!submitting) return send(false);
+  });
+  button('Submit survey', actions, async () => {
+    clearTimeout(timer);
+    submitting = true;
+    const controls = [...actions.querySelectorAll('input, textarea, select, button')].filter(control => !control.disabled);
+    controls.forEach(control => { control.disabled = true; });
+    try { await send(true); } finally {
+      submitting = false;
+      controls.forEach(control => { control.disabled = false; });
+    }
+  });
 }
 
 signin.addEventListener('submit', async event => {
@@ -422,3 +776,4 @@ if (csrf) load().catch(error => {
   if (workspace.hidden) sessionStorage.removeItem('shared-testing-csrf');
   else report(error);
 });
+

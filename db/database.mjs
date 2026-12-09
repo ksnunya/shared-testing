@@ -1,7 +1,10 @@
-import pg from 'pg';
+import { createRequire } from 'node:module';
+
+const require = createRequire(import.meta.url);
 
 export function openDatabase() {
   if (!process.env.DATABASE_URL) throw new Error('DATABASE_URL is required');
+  const pg = require('pg');
   return new pg.Pool({ connectionString: process.env.DATABASE_URL, max: 5 });
 }
 
