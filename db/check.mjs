@@ -7,6 +7,53 @@ import { dispatch } from '../lib/workflows.mjs';
 import { starterQuestions } from '../survey-template.mjs';
 import { createHealthReporter, diagnostic } from '../lib/application-health.mjs';
 import { scanPaymentExceptions } from '../lib/payment-exceptions.mjs';
+import { reconcileSandboxEvent } from '../lib/stripe-sandbox.mjs';
+
+async function checkSignedSandboxEvents(database, campaignId, enrollmentId) {
+  const settings = {
+    STRIPE_SANDBOX_ENABLED: 'true',
+    STRIPE_SANDBOX_KEY: ['sk', 'test', 'integration-fixture'].join('_'),
+    STRIPE_SANDBOX_WEBHOOK_SECRET: `whsec_${randomUUID()}`,
+  };
+  const previous = Object.fromEntries(Object.keys(settings).map(key => [key, process.env[key]]));
+  Object.assign(process.env, settings);
+  try {
+    const { default: Stripe } = await import('stripe');
+    const stripe = new Stripe(settings.STRIPE_SANDBOX_KEY);
+    const suffix = randomUUID().replaceAll('-', '');
+    const sessionId = `cs_test_${suffix}`;
+    await database.query(`INSERT INTO stripe_sandbox_checkout (session_id, campaign_id, amount_cents, currency, created_at)
+      VALUES ($1, $2, 2500, 'usd', now())`, [sessionId, campaignId]);
+    const event = (label, type, object) => JSON.stringify({ id: `evt_${label}_${suffix}`, livemode: false, type,
+      data: { object: { id: sessionId, livemode: false, client_reference_id: campaignId, currency: 'usd',
+        amount_total: 2500, payment_status: 'paid', ...object } } });
+    const receive = payload => reconcileSandboxEvent(database, Buffer.from(payload),
+      stripe.webhooks.generateTestHeaderString({ payload, secret: settings.STRIPE_SANDBOX_WEBHOOK_SECRET }));
+    const paid = event('paid', 'checkout.session.async_payment_succeeded');
+    await assert.rejects(reconcileSandboxEvent(database, Buffer.from(paid), 'invalid'), { status: 400 });
+    await receive(event('failed', 'checkout.session.async_payment_failed', { payment_status: 'unpaid' }));
+    await receive(event('incorrect', 'checkout.session.completed', { amount_total: 2499 }));
+    await receive(event('payout', 'payout.failed', { id: `po_${suffix}` }));
+    let { rows: [checkout] } = await database.query('SELECT outcome, reconciled_at FROM stripe_sandbox_checkout WHERE session_id = $1', [sessionId]);
+    assert.equal(checkout.outcome, 'failed');
+    assert.equal(checkout.reconciled_at, null);
+    await receive(paid);
+    await receive(paid);
+    ({ rows: [checkout] } = await database.query('SELECT outcome, reconciled_at FROM stripe_sandbox_checkout WHERE session_id = $1', [sessionId]));
+    assert.ok(checkout.reconciled_at);
+    const { rows: [events] } = await database.query('SELECT count(*)::int AS total FROM stripe_sandbox_payment_event WHERE object_id = $1',
+      [sessionId]);
+    assert.equal(events.total, 3);
+    const { rows: [payment] } = await database.query('SELECT state, settled_at FROM compensation WHERE enrollment_id = $1', [enrollmentId]);
+    assert.deepEqual(payment, { state: 'under review', settled_at: null });
+    console.log('Stripe SDK signature verification, failure classification, amount mismatch and duplicate webhook handling passed with synthetic events.');
+  } finally {
+    for (const [key, value] of Object.entries(previous)) {
+      if (value === undefined) delete process.env[key];
+      else process.env[key] = value;
+    }
+  }
+}
 
 function rollbackFixtureDatabase(client) {
   return {
@@ -82,6 +129,10 @@ try {
   const data = { ...identifiers, answers: [false, 'Export fails with HTTP 503', 2, 'None', 'Fix export'],
     submit: true, developerRating: { clarity: 4, communication: 4, professionalism: 4, management: 4 } };
   await dispatch(database, participant, '/api/survey-response', 'POST', draft);
+  const { rows: [media] } = await client.query(`INSERT INTO survey_evidence
+    (enrollment_id, survey_id, question_index, object_key, content_type, size_bytes)
+    VALUES ($1, $2, 1, $3, 'image/png', 12) RETURNING id`, [enrollmentId, survey.id, `synthetic/check/${randomUUID()}`]);
+  await assert.rejects(dispatch(database, developer, '/api/media/download', 'POST', { id: media.id }), { status: 404 });
   await assert.rejects(dispatch(database, participant, '/api/survey-response', 'POST', data), /Survey is locked/);
   await client.query("UPDATE enrollment SET joined_at = now() - interval '49 hours' WHERE id = $1", [enrollmentId]);
   await assert.rejects(dispatch(database, participant, '/api/survey-response', 'POST',
@@ -98,11 +149,13 @@ try {
     assert.deepEqual(record.answers, data.answers);
     assert.equal(record.developer_id, developerId);
     assert.equal(record.survey_version, survey.id);
+    assert.deepEqual(record.evidence, [{ id: media.id, question_index: 1, content_type: 'image/png' }]);
   }
   for (const role of ['developer', 'tester']) {
     const outsider = { role, id: randomUUID() };
     assert.deepEqual(await dispatch(database, outsider, '/api/survey-records', 'GET', { campaignId }), []);
     await assert.rejects(dispatch(database, outsider, '/api/survey-record', 'GET', identifiers), { status: 404 });
+    await assert.rejects(dispatch(database, outsider, '/api/media/download', 'POST', { id: media.id }), { status: 404 });
   }
   const record = await dispatch(database, administrator, '/api/survey-correction', 'POST',
     { ...identifiers, questionIndex: 1, answer: 'Export failed with HTTP 503', reason: 'Tester clarified wording' });
@@ -124,6 +177,7 @@ try {
   assert.deepEqual(exceptions.rows.map(row => row.kind), ['missed-payment-deadline', 'overdue-review']);
   const completion = await client.query(`SELECT state FROM compensation WHERE enrollment_id = $1`, [enrollment.rows[0].id]);
   assert.deepEqual(completion.rows, [{ state: 'under review' }]);
+  await checkSignedSandboxEvents(database, campaignId, enrollmentId);
   await client.query('ROLLBACK');
   const persisted = await client.query('SELECT id FROM account WHERE id IN ($1, $2)', [testerId, developerId]);
   assert.equal(persisted.rowCount, 0);
