@@ -62,14 +62,41 @@ The default branch contains the public demo. The integrated-staging branch conta
 
 ## Verification status
 
-Baseline: December 8, 2026.
+Baseline: December 9, 2026. Integrated staging deployment reported from [66ad7f4](https://github.com/ksnunya/shared-testing/commit/66ad7f48a618279668b2b15a02068381815ca16f).
 
-- Both visual-theme commits are present in GitHub: [preview](https://github.com/ksnunya/shared-testing/commit/f58521ccc6fd4f0ed9f7a8212e953523e6c06204) and [staging](https://github.com/ksnunya/shared-testing/commit/b2d882a60f532106793fed968460d97c1b91da3e).
-- The development report records 18 passing staging tests and automated contrast checks meeting 4.5:1 for tested combinations.
-- The owner successfully captured ten main demo pages using Playwright. Additional desktop and mobile workflow captures were partially successful; some tester and developer navigation selectors timed out.
-- Full browser visual regression, database persistence and concurrency, end-to-end authentication and authorization, complete evidence uploads, rating and dispute workflows, and Stripe settlement are not certified by this baseline.
+| Area | Reported verification |
+| --- | --- |
+| Automated tests | 26 of 26 passed locally and on Render |
+| PostgreSQL migrations | 15 of 15 verified on Render |
+| Survey workflow | Rollback-only integration checks passed for submission, spam rejection, draft retention, locking, duplicates and role-scoped access |
+| Survey evidence | Authorization checks passed; actual private object-storage transfer outstanding |
+| Application health | Error grouping and critical-error reporting implemented in staging; grouping integration checks passed |
+| Payment exceptions | Detection integration checks passed; signed synthetic Stripe events passed signature, failure, amount-mismatch and replay checks |
+| Browser acceptance | Authenticated desktop and mobile walkthroughs outstanding |
+| Real provider testing | Stripe sandbox checkout and payout flows outstanding; tester payout settlement disabled |
 
-A successful unit test or demo interaction is not proof of production readiness. Test counts are historical reported results, not a live CI badge.
+Staging implements five editable starter questions, up to two developer additions and four locked questions for eligible Google Play campaigns. Tester history, developer review and administrator views share one PostgreSQL submission; corrections are appended. Automated screening flags questionable answers without automatically changing tester ratings. The first-survey lock, evidence requirements and final developer rating remain in scope.
+
+The staging administrator health center groups sanitized browser, API, submission and server errors. Payment reconciliation tracks overdue reviews, missed deadlines, disputes and sandbox exceptions. Eligible sandbox Checkout retries are audited and duplicate-protected; Checkout confirmation alone cannot establish tester payout settlement.
+
+The visual-theme commits remain [preview](https://github.com/ksnunya/shared-testing/commit/f58521ccc6fd4f0ed9f7a8212e953523e6c06204) and [staging](https://github.com/ksnunya/shared-testing/commit/b2d882a60f532106793fed968460d97c1b91da3e). Earlier contrast checks met 4.5:1 for tested combinations. The screenshot capture script was repaired, but its latest sandbox run produced zero new screenshots because Chromium launch and destination-folder access were blocked. Existing captures were preserved.
+
+These results are from the development report, not a live CI badge or independent certification. The referenced GitHub commit was confirmed to exist. Public preview interactions are not proof of persistent survey storage. Production registration, actual financial transactions and tester payout settlement remain disabled.
+
+### Portfolio release checklist
+
+- [ ] Pay for Scrimba subscription
+- [ ] Complete and review orientation videos
+- [ ] Create advertising video with QR code
+- [ ] Download and integrate videos (owner marked complete in chat checklist; integration artifacts not independently verified)
+- [ ] Add our applications through the admin workspace
+- [ ] Create our sample evaluation campaigns
+- [ ] Verify public feedback surveys and community interest collection
+- [ ] Perform final browser walkthroughs
+- [x] Update GitHub README with latest results
+- [ ] Publish portfolio links
+
+Paid video work and formal portfolio publication are on hold pending funding. The owner has deferred adding portfolio applications until the other preparation is substantially underway or complete. No portfolio applications or campaigns were added in the reported staging update. Public feedback collection must be verified before advertising it as persistent.
 
 ## Portfolio testing guide
 
