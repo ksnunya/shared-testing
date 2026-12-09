@@ -1,8 +1,16 @@
-/* Shared Testing light contrast palette. Layout and sizing remain in each page. */
+/* Shared theme. Page styles continue to own layout and sizing. */
 :root {
   color-scheme: light;
-  --st-background: #F8FAFC;
-  --st-surface: #FFFFFF;
+  --st-background: #E5F1FF;
+  --st-lavender: #EEE8FB;
+  --st-teal: #DCF6F0;
+  --st-surface: #F2F5FF;
+  --st-form: #F0F7FF;
+  --st-table: #EAF8F6;
+  --st-nav-navy: #142345;
+  --st-nav-indigo: #312E81;
+  --st-nav-text: #F0F5FF;
+  --st-nav-hover: #394B88;
   --st-text: #1E293B;
   --st-active: #DBEAFE;
   --st-active-text: #1D4ED8;
@@ -14,6 +22,9 @@
   --st-paid-text: #14532D;
   --st-disputed-bg: #FEE2E2;
   --st-disputed-text: #991B1B;
+  --st-page-gradient: linear-gradient(145deg, var(--st-background) 0%, var(--st-lavender) 48%, var(--st-teal) 100%);
+  --st-surface-gradient: linear-gradient(135deg, var(--st-surface), var(--st-form) 55%, var(--st-table));
+  --st-nav-gradient: linear-gradient(145deg, var(--st-nav-navy), var(--st-nav-indigo));
   --bg: var(--st-background);
   --panel: var(--st-surface);
   --text: var(--st-text);
@@ -27,26 +38,37 @@
 }
 
 body {
-  background: var(--st-background) !important;
+  background: var(--st-page-gradient) !important;
+  background-color: var(--st-background) !important;
   color: var(--st-text) !important;
 }
 
-body :is(header, main, footer, article) {
-  background-color: var(--st-background) !important;
+body :is(main, footer, article) {
+  background-color: transparent !important;
   color: var(--st-text) !important;
   border-color: var(--st-border) !important;
 }
 
-body :is(nav, [role="menu"], .menu, .dropdown, .panel, .card, .post, .campaign, .hero,
+body :is(table, thead, tbody, th, td) { border-color: var(--st-border) !important; }
+body table { background: var(--st-surface-gradient) !important; color: var(--st-text) !important; }
+body thead { background: var(--st-active) !important; color: var(--st-text) !important; }
+body tbody tr:nth-child(even) { background: var(--st-table) !important; }
+body tbody tr:hover { background: var(--st-active) !important; }
+
+body :is(.dropdown, .panel, .card, .post, .campaign, .hero,
   .community-hero, .campaign-top, .st-flow, .st-flow-scroll, .st-details, .st-chat, dialog,
   .achievement-record, .app-summary, .survey-editable, .survey-locked, fieldset, .earning-row,
-  .earning-tile, .rating-record) {
-  background: var(--st-surface) !important;
+  .earning-tile, .rating-record, details, form) {
+  background: var(--st-surface-gradient) !important;
   color: var(--st-text) !important;
   border-color: var(--st-border) !important;
 }
 
 body :is(a, .cellLink) { color: var(--st-active-text) !important; }
+body a[style*="background"] {
+  background: var(--st-active) !important;
+  border-color: var(--st-border) !important;
+}
 body :is(small, .muted, .eyebrow, .community-kicker, .number, .metric, .st-node small,
   .st-presence-note, .survey-section-note) { color: var(--st-secondary) !important; }
 body :is(h1, h2, h3, h4, .st-node strong, .earning-row:hover strong) {
@@ -54,22 +76,19 @@ body :is(h1, h2, h3, h4, .st-node strong, .earning-row:hover strong) {
 }
 
 body :is(button, input, select, textarea, option, optgroup, [role="option"], [role="menuitem"]) {
-  background: var(--st-surface) !important;
+  background: var(--st-form) !important;
   color: var(--st-text) !important;
   border-color: var(--st-border) !important;
 }
 body :is(button, [role="option"], [role="menuitem"]):hover:not(:disabled),
 body nav a:hover {
-  background: var(--st-background) !important;
+  background: var(--st-active) !important;
   color: var(--st-active-text) !important;
 }
 body :is(button.primary, button.active, [aria-current="page"], [aria-pressed="true"],
   [aria-selected="true"], option:checked) {
   background: var(--st-active) !important;
   color: var(--st-active-text) !important;
-}
-body nav :is(a, button, [role="menuitem"]):not([aria-current="page"], [aria-pressed="true"], .active):not(:hover) {
-  color: var(--st-text) !important;
 }
 body :is(input, textarea)::placeholder { color: var(--st-secondary) !important; opacity: 1; }
 body :is(button, input, select, textarea):disabled { color: var(--st-secondary) !important; opacity: 1 !important; }
@@ -102,4 +121,30 @@ body :is(.st-presence.offline, .st-presence.hidden-status, .referral-waiting) {
 }
 body :is(.referral-complete, .referral-current, .referral-waiting) :is(strong, .referral-step-status) {
   color: inherit !important;
+}
+
+body :is(header, nav, [role="menu"], .menu) {
+  background: var(--st-nav-gradient) !important;
+  color: var(--st-nav-text) !important;
+  border-color: var(--st-nav-hover) !important;
+}
+body :is(header, nav, [role="menu"], .menu) :is(a, button, label, small, h1, h2, h3, .muted, [role="menuitem"]) {
+  color: var(--st-nav-text) !important;
+}
+body :is(header, nav, [role="menu"], .menu) :is(button, [role="menuitem"]) {
+  background: transparent !important;
+  border-color: var(--st-nav-hover) !important;
+}
+body :is(header, nav, [role="menu"], .menu) :is(a, button, [role="menuitem"]):hover:not(:disabled) {
+  background: var(--st-nav-hover) !important;
+  color: var(--st-nav-text) !important;
+}
+body :is(header, nav, [role="menu"], .menu) :is([aria-current="page"], [aria-pressed="true"], [aria-selected="true"], .active) {
+  background: var(--st-active) !important;
+  color: var(--st-active-text) !important;
+  border-color: var(--st-active) !important;
+}
+body :is(header, nav, [role="menu"], .menu) :is(a, button):focus-visible { outline-color: var(--st-nav-text); }
+body :is(header, nav, [role="menu"], .menu) a[style*="background"] {
+  background: var(--st-nav-hover) !important;
 }
