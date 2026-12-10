@@ -1,3 +1,5 @@
+<img src="branding/icon.webp" alt="Shared Testing app icon" width="100" />
+
 # Shared Testing
 
 **Community software testing marketplace | Portfolio project | Active development**
